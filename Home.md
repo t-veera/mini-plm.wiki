@@ -1,126 +1,93 @@
-# Welcome to Mini-PLM Wiki
+# Mini-PLM
 
-> **A Product Lifecycle Management system built from 10+ product development projects. Designed for small teams who need structure without enterprise complexity.**
+**Self-hosted product lifecycle management for teams that build hardware.**
 
-## The Story Behind Mini-PLM
+Mini-PLM is a PLM tool built on the [Integrated Innovation Lifecycle (IIL)](#the-methodology), a methodology developed over 11 years of shipping hardware products across software, electronics, and mechanical domains. It gives small and mid-size teams a single place to organize files, track revisions, and manage costs as products move from concept to production. No SaaS subscriptions. No vendor lock-in. Your server, your data.
 
-I've built over 10 products across embedded systems, IoT, and hardware-software integration. None achieved market success. But through those experiences working with teams of up to 9 people, I learned what actually breaks product development:
+> **Mini-PLM is for hardware teams who need structured product development but can't justify enterprise PLM.**
 
-### The Problems That Keep Repeating
-
-- **Information scattered everywhere**: CAD files on one computer, schematics on another, firmware in Git, test data in Excel sheets
-- **Lost decision context**: Six months later, nobody remembers *why* we chose that approach over the alternatives
-- **Review theater**: Stage-gate meetings happened, but the actual artifacts were disconnected from the discussion
-- **Geographic friction**: Needed to be physically in the office with a specific desktop just to open files for remote discussions
-
-**The breaking point:** During the solar mill project, stakeholders wanted us to add batteries. Our cost analysis, environmental testing data, and service capability assessment were scattered across different systems. What should have been a 1-hour discussion with all the facts visible took weeks to piece together.
-
-### What Mini-PLM Actually Solves
-
-Mini-PLM makes three things visible that are usually invisible:
-
-**1. Decision Context**
-- Not just *what* you built, but *why* you built it that way
-- Consequence mapping across cost, capability, and market needs
-- Stage-gate reviews connected to actual artifacts
-
-**2. Information Connections**
-- All files for a stage or iteration in one place
-- Revision history with change descriptions
-- Cost data attached to design files
-
-**3. Development Patterns**
-- Your actual development process (not someone else's methodology)
-- Flexible stages and iterations that match how you work
-- Project history that teaches new team members
-
-### What This Is (and Isn't)
-
-**What it IS:**
-- Lightweight PLM that runs on any server with Docker
-- Universal file viewer - STL, PDF, CAD, code, Excel, images
-- Automatic revision control without manual version naming
-- Your data stays on your infrastructure
-
-**What it ISN'T:**
-- Not trying to be Teamcenter or Windchill
-- Not enforcing a rigid methodology
-- Not enterprise feature bloat you'll never use
-- Not a cloud service with monthly fees
+<!-- TODO: Add screenshot of the main workspace here -->
+<!-- ![Mini-PLM Workspace](images/workspace-overview.png) -->
 
 ---
 
-## Wiki Contents
+## Why this exists
 
-### 📚 **Core Concepts**
-Understanding the frameworks Mini-PLM operationalizes:
-- [[Mental Models, Frameworks & Systems]](#) - How product teams actually think vs. how they operate
-- [[When to Hold, When to Pivot]](#) - Decision frameworks for product direction
-- [[The Integrated Innovation Lifecycle]](#) - Combining agile iterations with stage-gate checkpoints
+Most PLM tools assume you have 50+ engineers and a dedicated IT department. They cost tens of thousands per seat and take months to deploy.
 
-### 🎯 **Getting Started**
-Practical setup and usage:
-- [[Installation](https://github.com/t-veera/mini-plm#-installation)](https://github.com/t-veera/mini-plm#-installation) - Quick install with Docker
-- [[Your First Product]](#) - Set up stages and iterations
-- [[Understanding Stages vs Iterations]](#) - When to use which
+Meanwhile, small teams shipping real products end up with a mess of Google Drive folders, Slack threads, and spreadsheets. Files get lost. Decision context evaporates. Nobody knows which revision of the enclosure matches which firmware build.
 
-### 💡 **Best Practices**
-Patterns that work in real projects:
-- [[Organizing Your Development Process]](#)
-- [[Decision Checkpoints & Reviews]](#)
-- [[File Naming Conventions]](#)
-- [[Cost Tracking & BOM Management]](#)
+Mini-PLM fixes this:
 
-### 📖 **Case Studies**
-Real examples from real projects:
-- [[Solar Mill Project]](#) - When holding course was the right decision
-- [[Example Product Structures]](#) - Different ways to organize different product types
+- **One place for every file type.** STL, STEP, DXF, KiCad, PDF, code, spreadsheets, markdown. All previewable in-browser.
+- **Automatic revision control.** Upload the same filename again and it becomes version 2. Every revision is tracked with change descriptions.
+- **A methodology built in.** Products are organized into 💿 disc iterations (rapid prototyping cycles) and ⛩ torii gate stages (formal review checkpoints), following the IIL framework.
+- **Cost tracking on hardware files.** Quantities and per-unit pricing on DXF, STEP, STL, and KiCad files.
+- **Self-hosted.** Runs on Docker. Deploy it on a NAS, a VPS, or a spare laptop.
 
 ---
 
-## Current Capabilities
+## The methodology
 
-**File Management:**
-- ✅ Upload any file type, stored locally on your server
-- ✅ Automatic revision control with date stamps
-- ✅ Preview: STL (3D viewer), PDF, Excel, code, CAD (DXF), images, Markdown
-- ✅ Cost tracking: Add price and quantity to individual files
+Mini-PLM isn't just a file manager with version control. It's built around the **Integrated Innovation Lifecycle (IIL)**, a hybrid methodology that pairs agile iteration speed with stage-gate discipline.
 
-**Process Management:**
-- ✅ Flexible stages (⛩️) and iterations (🥁) 
-- ✅ Click-to-upload: Click any stage/iteration to add files
-- ✅ Change documentation: Describe what changed with each upload
-- ✅ Full revision history with dates and descriptions
+```
+💿 I1 → 💿 I2 → 💿 I3 → ⛩ S1 → 💿 I4 → 💿 I5 → ⛩ S2 → 💿 I6 → 💿 I7 → ⛩ S3 → Pv1
+```
 
-**Coming Next:**
-- 📊 BOM Dashboard with component cost tracking
-- 👥 User management and permissions  
-- 📈 Development metrics
-- 🔧 KiCad, STEP, DOCX preview
+- **💿 Disc iterations (I1, I2, ...)** are rapid build-test-learn cycles. Upload your CAD, firmware, test reports, and design docs. Iterate fast.
+- **⛩ Torii gate stages (S1, S2, S3)** are formal checkpoints. Consolidate what you've learned, review readiness, decide: go, rework, or pivot.
+- **Pv1** is your production release.
+
+→ [Read the full IIL methodology](The-IIL-Methodology)
 
 ---
 
-## Who This Is For
+## Quick start
 
-Mini-PLM works best for:
-- Hardware development teams (5-50 people)
-- IoT product development (hardware + firmware/software + mechanical)
-- Small manufacturing tracking concept → production
-- R&D teams documenting prototyping and validation
-- Engineering consultants managing multiple client projects
-- Anyone who needs more structure than shared folders but less complexity than enterprise PLM
+Install [Docker Desktop](https://docs.docker.com/get-docker/), then run the one-liner for your platform:
+
+**Linux:**
+```bash
+curl -sSL https://raw.githubusercontent.com/t-veera/mini-plm/main/install/linux/install.sh | bash
+```
+
+**macOS:**
+```bash
+curl -sSL https://raw.githubusercontent.com/t-veera/mini-plm/main/install/macos/install.sh | bash
+```
+
+**Windows (PowerShell):**
+```powershell
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/t-veera/mini-plm/main/install/windows/install.ps1" -OutFile "install.ps1"; powershell -ExecutionPolicy Bypass -File install.ps1
+```
+
+The script asks for a port and your server IP, then handles the rest. Open the address in your browser and the setup wizard walks you through creating your admin account.
+
+→ [Full installation guide with Synology NAS, updating, and developer setup](Installation)
 
 ---
 
-## Contributing
+## Wiki contents
 
-This tool improves through real product development experience:
-- Share your decision frameworks in [[Best Practices]](#)
-- Add your project examples to [[Case Studies]](#)
-- Suggest improvements based on how you actually work
-
-Built by people making real products, for people making real products.
+| Section | What's covered |
+|---|---|
+| [Installation](Installation) | Docker setup, environment variables, deployment options |
+| [Using Mini-PLM](Using-Mini-PLM) | Creating products, organizing files, working with iterations and stages |
+| [Supported file types](Supported-File-Types) | Every file format Mini-PLM can preview and how it renders |
+| [The IIL methodology](The-IIL-Methodology) | The Integrated Innovation Lifecycle framework |
+| [IIL in practice](IIL-in-Practice) | A worked example: taking a product from I1 through Pv1 |
+| [Architecture](Architecture) | Stack overview, service diagram, how the pieces fit together |
+| [API reference](API-Reference) | REST endpoints for products, files, stages, iterations |
+| [Configuration](Configuration) | Environment variables, CSRF, CORS, database options |
+| [Roadmap](Roadmap) | What's shipped, what's in dev, and what's planned |
+| [FAQ](FAQ) | Common questions and troubleshooting |
 
 ---
 
-*Start with [[Core Concepts]](#) to understand the thinking behind Mini-PLM, or jump to [[Getting Started](https://github.com/t-veera/mini-plm#-installation)](https://github.com/t-veera/mini-plm#-installation) if you want to start building immediately.*
+## Links
+
+- **Repository:** [github.com/t-veera/mini-plm](https://github.com/t-veera/mini-plm)
+- **Live demo:** [demo.mini-plm.com](https://demo.mini-plm.com)
+- **Website:** [mini-plm.com](https://mini-plm.com)
+- **Methodology blog:** [tveera.substack.com](https://tveera.substack.com)

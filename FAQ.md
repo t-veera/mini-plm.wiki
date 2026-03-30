@@ -1,0 +1,131 @@
+# FAQ
+
+---
+
+## General
+
+**What is Mini-PLM?**
+
+A self-hosted PLM tool for small and mid-size hardware teams. It combines file management, revision control, and cost tracking with the Integrated Innovation Lifecycle (IIL) methodology, organizing work into rapid iterations and formal stage-gate reviews.
+
+**Who is it for?**
+
+Teams building physical products across multiple domains: firmware, electronics, mechanical design. If you're currently using Google Drive, Slack, and spreadsheets to track product development, Mini-PLM replaces that with something structured.
+
+**Is it free?**
+
+Mini-PLM is self-hosted. You run it on your own hardware with no subscriptions or per-seat fees.
+
+---
+
+## Installation and deployment
+
+**What are the minimum system requirements?**
+
+[Docker Desktop](https://docs.docker.com/get-docker/) installed, at least 1 GB of RAM, and 2 GB of disk space. Actual disk usage depends on how many files you upload. Runs on Linux, macOS, Windows with Docker Desktop, and Synology NAS with Docker.
+
+**Can I run it on a NAS?**
+
+Yes. Works on Synology and similar NAS devices that support Docker. Images are built for `linux/amd64`.
+
+**Can I run it without Docker?**
+
+For development, yes. The backend is a standard Django app (falls back to SQLite) and the frontend is a Vite/React app. See the [Configuration](Configuration) page for setup instructions.
+
+**How do I update?**
+
+Run the update script for your platform:
+
+```bash
+# Linux
+curl -sSL https://raw.githubusercontent.com/t-veera/mini-plm/main/install/linux/update.sh | bash
+
+# macOS
+curl -sSL https://raw.githubusercontent.com/t-veera/mini-plm/main/install/macos/update.sh | bash
+```
+
+For Windows, open PowerShell:
+```powershell
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/t-veera/mini-plm/main/install/windows/update.ps1" -OutFile "update.ps1"; powershell -ExecutionPolicy Bypass -File update.ps1
+```
+
+Files and database persist across updates.
+
+---
+
+## Troubleshooting
+
+**CSRF error on login.**
+
+`CSRF_TRUSTED_ORIGINS` doesn't include the URL you're hitting Mini-PLM from. Add it to the backend environment in `docker-compose-prod.yml`:
+
+```yaml
+- CSRF_TRUSTED_ORIGINS=http://your-server-ip,http://your-domain.com
+```
+
+Include the scheme (`http://` or `https://`). Restart the stack.
+
+**Backend won't start / "db unhealthy" in logs.**
+
+The backend waits for PostgreSQL to pass its health check. Check `docker compose -f docker-compose-prod.yml logs db`. Common causes: port 5432 conflict, insufficient disk space, or a corrupted `postgres_data` volume (delete and recreate if starting fresh).
+
+**Files upload but no preview.**
+
+Usually means the Nginx media mount and backend file storage are pointing to different locations. Both must mount the same `mpp_files` directory:
+
+- Backend: `./mpp_files:/app/mpp_files`
+- Nginx: `./mpp_files:/var/www/media:ro`
+
+Check that both paths in `docker-compose-prod.yml` match.
+
+**Blank 3D viewer for STL/STEP files.**
+
+The 3D viewer needs WebGL. Make sure hardware acceleration is on in your browser settings. Also check the browser console (F12) for failed network requests on the file URL.
+
+**Setup wizard doesn't appear.**
+
+It only shows when the database has zero users. If you've already set up, you'll see the login screen. To reset, delete the `postgres_data` volume and restart. Or create a user manually:
+
+```bash
+docker compose -f docker-compose-prod.yml exec backend python manage.py createsuperuser
+```
+
+---
+
+## Usage
+
+**Can multiple people use it at the same time?**
+
+Yes. The admin can register additional users. Everyone shares the same product data.
+
+**Is there a file size limit?**
+
+No hard limit in Mini-PLM itself. The practical ceiling is your Nginx `client_max_body_size` setting and available disk space. For files over 500 MB, you may need to bump the Nginx upload limit.
+
+**Can I organize files into folders within an iteration?**
+
+Not yet. Files within a container are a flat list right now. The organizational structure comes from the iteration/stage hierarchy. File grouping and sorting within containers is on the [roadmap](Roadmap).
+
+**What happens if I upload a file with the same name?**
+
+It becomes a new revision. v2.0, v3.0, etc. The previous versions stay accessible through the revision selector. This is intentional: automatic version control without naming files `design_v2_final_FINAL.step`.
+
+**Can I export my data?**
+
+All files are regular files in `./mpp_files` on your host. Back up that directory whenever you want. Database backups via `pg_dump`. Structured export (BOM to CSV, stage gate reports to PDF) is planned.
+
+---
+
+## Methodology
+
+**Do I have to follow IIL?**
+
+No. Mini-PLM is designed around IIL, but you can use it however you want. Some teams use iterations only, some use a single stage as a "released files" bucket. It adapts.
+
+**What's the difference between an iteration and a stage?**
+
+An iteration (💿) is where you do work: a build-test-learn cycle. A stage (⛩) is where you stop and review: consolidate, assess, decide. Iterations are sprints, stages are milestone reviews.
+
+**Can I have more than 3 stages?**
+
+Yes. S1/S2/S3 is the typical IIL pattern, but create as many stages and iterations as the product needs.

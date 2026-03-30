@@ -1,42 +1,21 @@
-## Mini-PLM Wiki
-
-**Home**
+**[Home](Home)**
 
 ---
 
-### 🎯 Getting Started
-- Installation
-- Your First Product
-- Stages vs Iterations
+**Getting started**
+- [Installation](Installation)
+- [Using Mini-PLM](Using-Mini-PLM)
+- [Supported file types](Supported-File-Types)
 
----
+**Methodology**
+- [The IIL methodology](The-IIL-Methodology)
+- [IIL in practice](IIL-in-Practice)
 
-### 📚 Core Concepts
-- Mental Models & Systems
-- When to Hold, When to Pivot
-- Integrated Innovation Lifecycle
+**Technical**
+- [Architecture](Architecture)
+- [API reference](API-Reference)
+- [Configuration](Configuration)
 
----
-
-### 💡 Best Practices
-- Organizing Development
-- Decision Checkpoints
-- File Naming Conventions
-- Cost Tracking & BOM
-
----
-
-### 📖 Case Studies
-- Solar Mill Project
-- Example Structures
-
----
-
-### 🔧 Technical
-- File Organization
-- Advanced Configuration
-- Troubleshooting
-
----
-
-GitHub Repo
+**Project**
+- [Roadmap](Roadmap)
+- [FAQ](FAQ)
