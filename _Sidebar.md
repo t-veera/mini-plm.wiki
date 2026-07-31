@@ -6,6 +6,7 @@
 - [Installation](Installation)
 - [Using Mini-PLM](Using-Mini-PLM)
 - [Supported file types](Supported-File-Types)
+- [Traceability matrix](Traceability-Matrix)
 
 **Methodology**
 - [The IIL methodology](The-IIL-Methodology)

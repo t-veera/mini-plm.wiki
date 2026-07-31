@@ -22,6 +22,8 @@ Mini-PLM is under active development. This page tracks what's shipped, what's be
 - Platform-specific install scripts for Linux, macOS, Windows, and Synology NAS
 - CI/CD pipeline via GitHub Actions building to GHCR
 - Demo environment with seeded e-reader project running I1 through S3
+- Traceability matrix: indexes uploaded PRD, architecture, risk, spec, verification and validation docs into a lineage graph, with green/yellow/red status, column presets, filters, search, and a node inspector
+- Dynamic BOM: computed per iteration/stage from hardware files and uploaded BOM spreadsheets, split into Electronics/Mechanical/Misc, with CSV export
 
 ---
 
@@ -33,11 +35,11 @@ Mini-PLM is under active development. This page tracks what's shipped, what's be
 
 **Frontend refactor.** `App.js` is a monolith at around 8000 lines. Breaking it into components once auth and demo work stabilises.
 
+**Traceability matrix & dynamic BOM polish.** Both are shipped and in use. Expect bug fixes as edge cases turn up in real projects.
+
 ---
 
 ## Next
-
-**BOM view improvements.** Richer cost rollup, better component linking, editable fields inline.
 
 **KPI view.** Iteration-level metrics tracked across the lifecycle. Time per iteration, cost delta, defects per stage, readiness scores at gate reviews.
 

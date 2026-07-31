@@ -22,7 +22,8 @@ Mini-PLM fixes this:
 - **One place for every file type.** STL, STEP, DXF, KiCad, PDF, code, spreadsheets, markdown. All previewable in-browser.
 - **Automatic revision control.** Upload the same filename again and it becomes version 2. Every revision is tracked with change descriptions.
 - **A methodology built in.** Products are organized into 💿 disc iterations (rapid prototyping cycles) and ⛩ torii gate stages (formal review checkpoints), following the IIL framework.
-- **Cost tracking on hardware files.** Quantities and per-unit pricing on DXF, STEP, STL, and KiCad files.
+- **A traceability matrix.** Upload PRD, architecture, risk, spec, verification, and validation docs. Mini-PLM builds a live lineage graph and marks each item green, yellow, or red based on whether it traces through to a passing test.
+- **A dynamic BOM.** Cost rolls up automatically from hardware files and uploaded BOM spreadsheets, split into Electronics, Mechanical, and Misc, and exports to CSV.
 - **Self-hosted.** Runs on Docker. Deploy it on a NAS, a VPS, or a spare laptop.
 
 ---
@@ -75,6 +76,7 @@ The script asks for a port and your server IP, then handles the rest. Open the a
 | [Installation](Installation) | Docker setup, environment variables, deployment options |
 | [Using Mini-PLM](Using-Mini-PLM) | Creating products, organizing files, working with iterations and stages |
 | [Supported file types](Supported-File-Types) | Every file format Mini-PLM can preview and how it renders |
+| [Traceability matrix](Traceability-Matrix) | How the lineage graph works, and how to write docs it can index |
 | [The IIL methodology](The-IIL-Methodology) | The Integrated Innovation Lifecycle framework |
 | [IIL in practice](IIL-in-Practice) | A worked example: taking a product from I1 through Pv1 |
 | [Architecture](Architecture) | Stack overview, service diagram, how the pieces fit together |

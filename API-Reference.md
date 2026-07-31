@@ -134,6 +134,31 @@ To move a file:
 
 ---
 
+## Traceability
+
+**GET `/api/products/{product_id}/traceability/`** — The traceability graph as of one container. Read-only; the index is built when files are uploaded and by the `parse_traceability` management command.
+
+Scope query params, in precedence order:
+
+| Param | Example | Notes |
+|---|---|---|
+| `container` | `?container=iteration:3` | General form — `stage:{id}` or `iteration:{id}` |
+| `iteration` | `?iteration=3` | Iteration pk |
+| `iteration_number` | `?iteration_number=2` | Iteration number within the product |
+| *(none)* | | Defaults to the newest container in IIL order |
+
+Returns nodes, edges, per-status counts, and the subsystems present in scope.
+
+**GET `/api/products/{product_id}/traceability/preference/`** — The signed-in user's saved matrix layout (columns, status filter, subsystem filter) for this product. Synthesises the default (all 6 columns, `status_filter: "all"`, no subsystem filter) if the user has never saved one.
+
+**PUT `/api/products/{product_id}/traceability/preference/`** — Save the layout.
+```json
+{ "columns": ["PRD", "ARCH", "RISK", "SRS"], "status_filter": "all", "subsystem_filter": [] }
+```
+`columns` must hold 2–6 entries from `PRD`, `ARCH`, `RISK`, `SRS`, `VERIF`, `VAL`, no repeats. `status_filter` is one of `all`, `errors`, `unmitigated`.
+
+---
+
 ## Headers
 
 All authenticated requests need:

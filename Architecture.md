@@ -38,7 +38,7 @@ Mini-PLM is a four-service Docker stack: React frontend, Django REST backend, Po
 
 **Nginx** (`nginx:alpine`) is the single entry point. Routes `/api/*` and `/media/*` to the backend, everything else to the frontend. Also serves uploaded files directly from the `mpp_files` directory and Django static files from `static_volume`.
 
-**Backend** (`ghcr.io/t-veera/mini-plm:main-backend`) is Django 4.2 with Django REST Framework, running behind Gunicorn. Handles all business logic: authentication, product/stage/iteration management, file uploads, revision tracking. The main app is `files`, containing models, views, and serializers for Products, Stages, Iterations, Files, and FileRevisions. Auth is in `files.auth_views`, using session-based authentication with CSRF.
+**Backend** (`ghcr.io/t-veera/mini-plm:main-backend`) is Django 4.2 with Django REST Framework, running behind Gunicorn. Handles all business logic: authentication, product/stage/iteration management, file uploads, revision tracking. The main app is `files`, containing models, views, and serializers for Products, Stages, Iterations, Files, and FileRevisions. Auth is in `files.auth_views`, using session-based authentication with CSRF. The traceability matrix's markdown parser, graph builder, and status/inheritance logic live in `files/traceability/` (`parse.py`, `extract.py`, `doctypes.py`, `graph.py`, `status.py`, `inherit.py`), exposed through `files/trace_views.py`.
 
 **Frontend** (`ghcr.io/t-veera/mini-plm:main-frontend`) is a React SPA built with Vite and Bootstrap (dark theme). Communicates with the backend via REST API. Handles file preview rendering, 3D viewing (Three.js), and all user interactions.
 
@@ -71,6 +71,10 @@ Product
 **File** belongs to a stage or iteration. Tracks name, status, quantity, price, and container association.
 
 **FileRevision** is a version of a file. Stores the physical file, revision number, change description, and timestamp.
+
+**TraceNode / TraceEdge** back the traceability matrix. A `TraceNode` is one parsed item (a requirement, architecture block, risk, spec, or test) — its tag, doc type, title, subsystem, source file/line, and pass/fail result where relevant. A `TraceEdge` is a directed link (parent → child) between two nodes, built from the "satisfies / verifies / mitigates / ..." references authors write in their markdown. Status (green/yellow/red) is derived at read time by walking edges from each node to see whether it reaches a passing test in or before its own container. It isn't stored on the node itself.
+
+**TraceMatrixPreference** persists each user's column selection, status filter, and subsystem filter for the matrix view, per product/container.
 
 ---
 

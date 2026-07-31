@@ -1,0 +1,114 @@
+# Traceability Matrix
+
+The traceability matrix is Mini-PLM's requirements-to-test lineage view. It reads the markdown you already upload into a stage or iteration and shows you where a requirement traces through to a test, and where it doesn't.
+
+---
+
+## What it shows
+
+Every item you tag (a requirement, an architecture block, a risk, a spec, a test) becomes a card in one of six columns, in upstream-to-downstream order:
+
+| Column | Doc type |
+|---|---|
+| Requirements | PRD |
+| Architecture | ARCH |
+| Risks | RISK |
+| Specs | SRS |
+| Verification | VERIF |
+| Validation | VAL |
+
+You can show anywhere from 2 to 6 of these columns at once. Toggle them in the left panel. They always stay in upstream to downstream order, no matter what order you check them in.
+
+**Status colors** are computed live, for whichever container (iteration or stage) you're viewing:
+
+- 🟢 **Green.** A complete chain downstream, ending in a test marked PASS.
+- 🟡 **Yellow.** Declared but not finished. Either there's no passing test yet, or the only passing test comes from an earlier container than the item itself (the item changed since it was last tested).
+- 🔴 **Red.** Broken. An orphan (nothing above or below it where something should be), or anything upstream of a failing test.
+
+**Filters:** All, Errors only (hides green), or Unmitigated risks (risk items with no test anywhere downstream, regardless of color). You can also filter by subsystem, or search by tag, title, or subsystem.
+
+**Node inspector:** click any card to open a side panel with its details, upstream and downstream lineage, the raw source excerpt, and the full source document rendered inline.
+
+---
+
+## Writing documents the matrix can read
+
+The matrix doesn't invent structure. It reads IDs and references you write yourself, in ordinary markdown. A doc written this way gets indexed automatically, no configuration needed.
+
+### 1. Name the file so its type is obvious
+
+The document type comes from the filename, matched case-insensitively:
+
+| Type | Filename contains | Examples |
+|------|-------------------|----------|
+| PRD | `prd`, `product requirement` | `PRD.md`, `Product_Requirements.md` |
+| ARCH | `architecture`, `sys_arch` | `Architecture.md`, `sys_arch.md` |
+| RISK | `fmea`, `risk`, `hazard` | `FMEA.md`, `Risk_Register.md` |
+| SRS | `srs`, `spec`, `requirement` | `001_Requirements.md`, `SRS.md` |
+| VERIF | `verif`, `test_protocol`, `test_plan`, `test_case`, `acceptance` | `001_Test_Protocol.md` |
+| VAL | `validation`, `val` | `Validation_Report.md` |
+
+More specific wins: `verification_spec.md` is VERIF, not SRS. A filename matching none of these is skipped entirely. That's how `README.md` and meeting notes stay out of the matrix.
+
+A bare `Requirements.md` is an SRS, not a PRD. Only an explicit `prd` or "product requirement" makes a PRD. A project usually has one PRD and a fuller requirements spec, and they shouldn't fight over the same slot.
+
+### 2. Give every item an ID, at the start of its line
+
+An ID is recognised when it sits at the head of a line: after a heading marker, a bullet, a number, or bold, or in the first column of a table.
+
+```markdown
+### T01 — Cold Boot Time                     <- declares T01
+- **SRS-101** MCU: ESP32-S3-N16R8            <- declares SRS-101
+| SRS-301 | Cold boot | ≤ 8 seconds |        <- declares SRS-301
+
+The boot path (see T01) is timed separately.  <- mentions T01, declares nothing
+```
+
+**Recognised prefixes:** `PRD` `R` `REQ`, `ARCH` `ARC`, `RISK` `RSK` `HAZ`, `SRS` `SR`, `TC` `T` `TEST` `TST`, `VER` `VERIF`, `VAL`, `G` `OQ`. Followed by 1–4 digits, optional hyphen: `R001`, `REQ-01`, `SRS-301`, `T01`, `RSK-014`. `R001`, `R-001`, and `r1` are the same item.
+
+A prefix that names a kind overrides the document it sits in. `RSK-014` inside `PRD.md` is indexed as a RISK, not a PRD item, so a risk register can live inside a larger doc. `R`/`REQ` have no inherent kind and take the document's type. `V` is not a valid prefix, since it's too easily confused with version markers like `V1`/`V2`. Hardware tokens like `GPIO15`, `ESP32`, `TP4056` never match, since the digits have to follow the prefix immediately.
+
+Give each section its own hundred block: `SRS-1xx` hardware, `SRS-2xx` software, `SRS-3xx` performance. That way, adding a requirement later never renumbers anything downstream.
+
+### 3. Link items with words you already write
+
+A reference makes an edge from the item named to the item you're writing, always pointing upstream to local:
+
+```markdown
+**ARCH-201** — Processing Unit
+**Satisfies:** SRS-101, SRS-102
+
+### T01 — Cold Boot Time
+**Verifies:** SRS-301
+
+- **SRS-12** Partial refresh controller. Satisfies ARCH-1. Mitigates RISK-04.
+```
+
+Recognised words: *satisfies, traces to, derived from, mitigates, addresses, verifies, validates, implements, covers, tests, refines, fulfils, parent, upstream*. A reference attaches to the most recently declared ID above it.
+
+In a table, a column headed *Traces To*, *Parent*, *Upstream*, *Satisfies*, *Derived From*, or *Source* does the same for every row.
+
+### 4. Optional columns the parser understands
+
+- **ID / Tag / Ref**: where the item's ID lives (defaults to the first column).
+- **Title / Description / Test / Hazard / Item / Name**: the item's title.
+- **Status / Result / Verdict**: PASS/FAIL (also reads ✅/❌). Anything else, including "⬜ Pending", leaves the test with no result yet.
+- **Subsystem / Module / Component / Area**: groups the item and drives the subsystem filter.
+
+Outside a table, write `Subsystem: display` on the item's line.
+
+### 5. What makes an item green
+
+A full chain needs all links present:
+
+```
+PRD-01  ->  ARCH-201  ->  SRS-101  ->  T01 (PASS)
+```
+
+Miss any one and everything above it goes red. Architecture and spec items need something above them and below them. Tagging only your SRS and tests leaves the whole column red, since nothing upstream claims them.
+
+### 6. Where documents live
+
+Upload a doc into the stage or iteration it belongs to. The matrix walks the continuous IIL order (I1 → I2 → I3 → S1 → I4...). For each of the six doc types, it uses the newest document at or before the container you're viewing, and inherits forward otherwise. Re-upload a doc into a later container only when it actually changes. Until then, the matrix marks the earlier one as inherited.
+
+Re-uploading the same filename creates a revision and reindexes automatically. Byte-identical re-uploads are skipped.

@@ -82,6 +82,14 @@ Click any file to see its preview. Mini-PLM renders these directly in the browse
 
 ---
 
+## Traceability matrix
+
+Click the matrix icon in the toolbar to open the traceability view for the selected container. It indexes markdown you've written and tagged (requirements, architecture, risks, specs, tests) into a lineage graph, and colors each item green, yellow, or red depending on whether it traces through to a passing test.
+
+This is covered in full — the UI, the status logic, and exactly how to write docs it can index — on its own page: → [Traceability Matrix](Traceability-Matrix)
+
+---
+
 ## Revision control
 
 Every file is automatically versioned:
@@ -119,6 +127,21 @@ For hardware-relevant files (DXF, STEP, STP, STL, KiCad schematics, Gerber), Min
 - Click the Price badge to set the per-unit cost.
 
 These can also be added by right clicking on the file.
+
+---
+
+## BOM view (Dynamic Iterative BOM)
+
+Click the BOM icon in the toolbar to open the bill of materials for whichever iteration or stage is selected. It's computed live from the files in that container. There's no separate BOM to maintain by hand.
+
+Two kinds of files feed it:
+
+- **Hardware files** (DXF, STEP/STP, STL, KiCad schematic/PCB, Gerber) contribute one line each, using their Qty/Price badges.
+- **Uploaded spreadsheets** (.xls, .xlsx, .csv) contribute one line per row. Mini-PLM scans the sheet for a header row containing a component-ish column and a quantity or price column — it doesn't assume row 1 is the header, so a real export with a title block above the table still parses correctly. Sheets with no recognisable BOM table (a test protocol, a spec sheet) are skipped and reported in the panel.
+
+Every line lands in one of three categories — Electronics, Mechanical, Misc — either from the spreadsheet's own Category column (if it has one) or from a dropdown you can set per file. The left panel lets you view everything combined or filter down to one or more categories, each with its own subtotal; the container total sits in the card at the bottom right, along with a warning if any line is missing a price.
+
+**Export BOM as CSV** in that same card exports every line (ignoring the current filter) as a CSV named after the product and container.
 
 ---
 
