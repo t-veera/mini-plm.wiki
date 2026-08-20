@@ -82,14 +82,79 @@ curl -sSL https://raw.githubusercontent.com/t-veera/mini-plm/main/install/synolo
 
 ---
 
-## First-run setup wizard
+## Opening it for the first time
 
-On first launch, Mini-PLM detects that no users exist and shows a setup wizard. It asks you to create an admin account (username, email, password), creates a sample product so you can poke around, and logs you in.
+**There is no application to launch and no icon to click.** Mini-PLM is a web app running in the background as Docker containers, and you use it through a browser.
+
+1. **Open your browser** at the address the installer printed when it finished. With the defaults that's <http://localhost:8080>. If you gave it a server or NAS IP, use `http://YOUR-IP:8080`, and anyone on the same network can open that same address.
+2. **Create the admin account.** On the very first visit Mini-PLM sees that no users exist and shows a setup wizard rather than a login screen. It asks for a username, email and password, creates a sample product so you have something to poke at, and logs you in.
+3. **Log in.** From then on the same address shows the normal login screen.
+
+If the page doesn't load, Docker is usually still starting. Wait thirty seconds and refresh.
 
 <!-- TODO: Add screenshot of the setup wizard -->
 <!-- ![Setup Wizard](images/setup-wizard.png) -->
 
-After that, you're in the main workspace.
+---
+
+## Where it installs
+
+| Platform | Install directory | Your files |
+|---|---|---|
+| Linux / macOS | `~/mini-plm` | `~/mini-plm/mpp_files` |
+| Windows | `%USERPROFILE%\mini-plm` | `%USERPROFILE%\mini-plm\mpp_files` |
+| Synology NAS | `/volume1/docker/mini-plm` | `/volume1/docker/mini-plm/mpp_files` |
+
+`mpp_files` is the one to back up. It holds every uploaded file in the folder structure you built, and it reads fine with or without Mini-PLM running.
+
+---
+
+## Day to day
+
+Mini-PLM starts itself with your machine. All four containers use `restart: unless-stopped`, so once Docker is running they come back on their own after a reboot. On Windows and macOS, set Docker Desktop to start at login, because nothing runs while Docker is closed.
+
+To control it by hand, open a terminal in your install directory:
+
+```bash
+docker compose -f docker-compose-prod.yml ps       # is it running?
+docker compose -f docker-compose-prod.yml stop     # stop it
+docker compose -f docker-compose-prod.yml start    # start it again
+docker compose -f docker-compose-prod.yml restart  # restart it
+docker compose -f docker-compose-prod.yml logs -f  # watch the logs
+```
+
+The same containers appear in the Docker Desktop dashboard grouped under `mini-plm`, if you prefer buttons.
+
+---
+
+## Uninstalling
+
+Run these from your install directory. **None of them touch your uploaded files**, because `mpp_files` is a plain folder on your disk rather than something Docker owns.
+
+**1. Stop and remove the containers.** Your database survives this.
+
+```bash
+docker compose -f docker-compose-prod.yml down
+```
+
+**2. Remove the images** to reclaim the disk space.
+
+```bash
+docker rmi ghcr.io/t-veera/mini-plm:main-backend ghcr.io/t-veera/mini-plm:main-frontend
+docker rmi nginx:alpine postgres:13-alpine
+```
+
+**3. Delete the database.** Only if you're certain. This permanently removes revision history, users, quantities and prices.
+
+```bash
+docker compose -f docker-compose-prod.yml down -v
+```
+
+**4. Delete the install directory**, once you've copied `mpp_files` somewhere safe.
+
+> **Copy `mpp_files` out before deleting the folder.** It holds every file you ever uploaded, in the structure you built, and opens in any file manager without Mini-PLM. Step 4 is the only step here that can lose your work.
+
+To reinstall later, run the same install command again. Point it at a directory where you've restored `mpp_files` and your files come back with it.
 
 ---
 

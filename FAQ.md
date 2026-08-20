@@ -30,7 +30,7 @@ Yes. Works on Synology and similar NAS devices that support Docker. Images are b
 
 **Can I run it without Docker?**
 
-For development, yes. The backend is a standard Django app (falls back to SQLite) and the frontend is a Vite/React app. See the [Configuration](Configuration) page for setup instructions.
+For development, yes. The backend is a standard Django app (it falls back to SQLite when `DATABASE_URL` isn't set) and the frontend is a Create React App project run through `react-app-rewired`. See the [Configuration](Configuration) page for setup instructions.
 
 **How do I update?**
 
@@ -50,6 +50,37 @@ Invoke-WebRequest -Uri "https://raw.githubusercontent.com/t-veera/mini-plm/main/
 ```
 
 Files and database persist across updates.
+
+**How do I actually start it? Is there an app to open?**
+
+No. Mini-PLM runs in the background as Docker containers and you use it through a browser. Open the address the installer printed, which is <http://localhost:8080> with the defaults, or `http://YOUR-SERVER-IP:8080` if you gave it an IP. The first visit shows a setup wizard for creating your admin account; after that it's a normal login screen.
+
+It starts with your machine, since the containers use `restart: unless-stopped`. On Windows and macOS that depends on Docker Desktop being set to start at login.
+
+**How do I stop or restart it?**
+
+From your install directory (`~/mini-plm`, or `/volume1/docker/mini-plm` on a NAS):
+
+```bash
+docker compose -f docker-compose-prod.yml stop
+docker compose -f docker-compose-prod.yml start
+docker compose -f docker-compose-prod.yml restart
+```
+
+**How do I remove Mini-PLM from my system?**
+
+From your install directory:
+
+```bash
+docker compose -f docker-compose-prod.yml down                    # stop and remove containers
+docker rmi ghcr.io/t-veera/mini-plm:main-backend ghcr.io/t-veera/mini-plm:main-frontend
+docker rmi nginx:alpine postgres:13-alpine                        # reclaim the disk space
+docker compose -f docker-compose-prod.yml down -v                 # ALSO delete the database
+```
+
+Then delete the install directory. Copy `mpp_files` out first: it holds every file you ever uploaded, in the folder structure you built, and nothing above this point touches it. Deleting the folder is the only step that can lose your work.
+
+See [Installation → Uninstalling](Installation#uninstalling) for the same thing with more explanation.
 
 ---
 
