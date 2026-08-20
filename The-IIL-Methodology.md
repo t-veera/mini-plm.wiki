@@ -24,13 +24,15 @@ IIL bridges this. Fast iterations for the work. Formal gates for the decisions.
 💿 I1 → 💿 I2 → 💿 I3 → ⛩ S1 → 💿 I4 → 💿 I5 → ⛩ S2 → 💿 I6 → 💿 I7 → ⛩ S3 → Pv1
 ```
 
+A phase name is a label on a stage's worth of iterations, not on a single iteration — and the number of iterations inside a phase is not fixed. A well-understood phase might close in one iteration; a phase full of surprises might take five. The methodology doesn't prescribe a cadence, only the checkpoint. Read the sequence above as one product's shape, not as a template to copy.
+
 ### 💿 Disc iterations (I)
 
 Each disc iteration is a build-test-learn cycle. You design something, build or prototype it, test it, document what you learned, and move on. They're meant to be fast and focused.
 
 What typically goes into an iteration: CAD files (STEP, STL, DXF), PCB designs (KiCad schematics, Gerber files), firmware and code (.ino, .cpp, .py), test reports and data (PDF, CSV, Excel), documentation and notes (Markdown, Word).
 
-Iterations are numbered across the entire product lifecycle (I1 through I7+), not reset within each stage.
+Iterations are numbered continuously across the entire product lifecycle — I1, I2, I3 and onward — not reset within each stage or phase. The numbering says nothing about which phase an iteration belongs to; the stage gate between them does.
 
 ### ⛩ Torii gate stages (S)
 
@@ -44,43 +46,53 @@ Once the final stage gate passes, the product is approved for production. First 
 
 ---
 
-## The three stages
+## Phases and stage gates
 
-A typical IIL product passes through three stages. The framework is flexible enough to add more if the product needs it.
+A **phase** is a named span of development — proof of concept, prototype, pilot — and it ends at a stage gate. It is not another word for an iteration. The phase name belongs to the whole run of iterations leading up to the gate, however many that turns out to be.
 
-### Stage 1: Concept and early prototyping
+Iterations themselves get short engineering labels: what was built or tested, not what business phase it belonged to. "I4 — custom PCB and cost reduction" is a useful label. "I4 — advanced prototype" is a phase name wearing an iteration's clothes, and it invites the assumption that every phase is one iteration long.
+
+The example below is one product's shape. The iteration counts differ per phase on purpose — three, then two, then four — because that is what actually happens.
+
+### Phase 1 — Proof of concept → ⛩ S1
 
 **Goal:** Prove the core concept works.
 
-| Iteration | Focus |
+| Iteration | What got built |
 |---|---|
-| I1 | Basic proof-of-concept. Minimal hardware, minimal code. Does this idea work at all? |
-| I2 | Upgrade the platform. Integrate the essential sensors or components. Refine what I1 revealed. |
-| I3 | Demonstrable prototype. Basic UI, improved firmware, initial user tests. |
+| I1 | Breadboard rig, minimal firmware. Does this idea work at all? |
+| I2 | Move to a real microcontroller platform, integrate the essential sensors |
+| I3 | Demo-able unit: basic UI, improved firmware, first user tests |
 
-**⛩ S1 review:** Aggregate data from I1-I3. Evaluate feasibility, early user feedback, and risk. Decide whether to advance to optimization or loop back.
+**⛩ S1 review:** Aggregate data from I1–I3. Evaluate feasibility, early user feedback, and risk. Advance, rework, or pivot.
 
-### Stage 2: Optimization and pre-production
+### Phase 2 — Prototype 2 → ⛩ S2
 
 **Goal:** Optimize the design for production readiness and cost targets.
 
-| Iteration | Focus |
+| Iteration | What got built |
 |---|---|
-| I4 | Advanced hardware. Optimize sensor performance. Update BOM to reflect cost targets. |
-| I5 | UI/UX refinement. Firmware hardening. Tighter cross-domain integration (hardware, software, mechanical). |
+| I4 | Custom PCB replacing dev boards, BOM driven to the cost target |
+| I5 | UI/UX refinement, firmware hardening, tighter cross-domain integration |
 
-**⛩ S2 review:** Evaluate performance metrics, cost analysis, integration quality. Ready for final production work, or does something need rework?
+**⛩ S2 review:** Evaluate performance metrics, cost analysis, integration quality. Ready for production work, or does something need rework?
 
-### Stage 3: Final optimization and production readiness
+This phase closed in two iterations because the cost work landed on the first attempt. Had the board needed a respin, it would have taken three or four, and that would have been the same phase — not a new one.
+
+### Phase 3 — Pilot and production readiness → ⛩ S3
 
 **Goal:** Lock down the design and prepare for manufacturing.
 
-| Iteration | Focus |
+| Iteration | What got built |
 |---|---|
-| I6 | Final tweaks. Stress testing. Resolve remaining issues. |
-| I7 | Production-ready prototype. Release candidate. Compliance checks. Full documentation. |
+| I6 | Stress and environmental testing, remaining issues resolved |
+| I7 | Production-final board with test points, DFM changes |
+| I8 | Pilot build on production tooling, assembly documentation |
+| I9 | Release candidate: version-locked firmware, compliance checks, full docs |
 
 **⛩ S3 review:** Final evaluation of technical performance, unit cost, manufacturability, and market readiness. Formal approval for production (Pv1).
+
+Four iterations here, against two in the previous phase. Pilot builds surface tooling and assembly problems that no amount of prototyping predicts, so this phase runs long more often than not.
 
 ---
 
@@ -95,7 +107,7 @@ A typical IIL product passes through three stages. The framework is flexible eno
 | Revisions | Automatic versioning | Upload the same filename again |
 | Status tracking | In-Work / Review / Released | Status dropdown on each file |
 
-You don't have to follow the exact I1-I7, S1-S3 pattern. A simple project might use I1, I2, S1, I3, S2, Pv1. A complex one might need ten iterations and four stage gates. The structure adapts to the product.
+You don't have to follow the exact I1–I9, S1–S3 pattern above. A simple project might use I1, I2, S1, I3, S2, Pv1. A complex one might need ten iterations and four stage gates. The structure adapts to the product — the phase names and the gate positions are yours to set.
 
 ---
 
