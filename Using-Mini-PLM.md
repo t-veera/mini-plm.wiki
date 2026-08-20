@@ -17,7 +17,7 @@ After logging in, you'll see the main workspace:
 - **Preview panel** (right panel) shows the selected file with an in-browser preview.
 - **Expand control** (top right of the preview, BOM and Traceability views) collapses the left panel so the content takes the whole window. Click it again to bring the panel back. It sits in the same corner in all three views.
 
-The left panel is draggable, and its width is shared across Files, BOM and Traceability — set it once and it stays put when you switch views.
+The left panel is draggable, and its width is shared across Files, BOM and Traceability. Set it once and it stays put when you switch views.
 
 ---
 

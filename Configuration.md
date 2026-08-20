@@ -110,7 +110,7 @@ Update `CSRF_TRUSTED_ORIGINS` to match:
 
 ## Development mode
 
-Most development happens in Docker — see [Installation → For developers](Installation#for-developers). To run the two halves directly on your machine instead, the backend falls back to SQLite when `DATABASE_URL` isn't set:
+Most development happens in Docker. See [Installation → For developers](Installation#for-developers). To run the two halves directly on your machine instead, the backend falls back to SQLite when `DATABASE_URL` isn't set:
 
 ```bash
 pip install -r requirements.txt
@@ -118,7 +118,7 @@ python manage.py migrate
 python manage.py runserver
 ```
 
-Run these from the **repository root**, not from `mpp_backend/` — that directory is the Django settings package (`settings.py`, `urls.py`, `wsgi.py`), while `manage.py` and `requirements.txt` live at the root.
+Run these from the **repository root**, not from `mpp_backend/`. That directory is the Django settings package (`settings.py`, `urls.py`, `wsgi.py`), while `manage.py` and `requirements.txt` live at the root.
 
 Frontend dev server:
 

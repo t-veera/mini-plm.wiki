@@ -12,7 +12,7 @@ In build order. Each one is finished before the next starts.
 
 **Doc-type detection coverage.** Document types are detected from the filename. Real-world names routinely miss the keyword set and land as unmatched, so the document uploads and previews fine but never reaches the matrix. Broaden the keywords, make deliberate exclusions explicit, and surface unmatched files in the UI rather than only in the server log.
 
-**Edge connections and link parsing.** Documents that index correctly but produce no connections between them, leaving nodes with no lineage. Improve reference detection across both markdown and spreadsheets. Manual linking is the fallback and is now quick — search, then click or press Enter — so what remains is getting the parser to infer more of these unaided.
+**Edge connections and link parsing.** Documents that index correctly but produce no connections between them, leaving nodes with no lineage. Improve reference detection across both markdown and spreadsheets. Manual linking is the fallback and is now quick (search, then click or press Enter), so what remains is getting the parser to infer more of these unaided.
 
 ### 2. Complete Dashboard 4 — Release Gate Control
 

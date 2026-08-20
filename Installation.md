@@ -10,13 +10,13 @@ Each platform has a one-liner install script that handles everything. The script
 
 | | Requirement |
 |---|---|
-| **Docker** | [Docker Desktop](https://docs.docker.com/get-docker/) on macOS and Windows. On a Linux server, Docker Engine with the Compose plugin is enough — Desktop isn't required. |
+| **Docker** | [Docker Desktop](https://docs.docker.com/get-docker/) on macOS and Windows. On a Linux server, Docker Engine with the Compose plugin is enough. Desktop isn't required. |
 | **Python 3** | The installer uses it to unpack the release and generate your `SECRET_KEY`. Preinstalled on macOS, most Linux distributions and Synology DSM. On Windows, install from [python.org](https://www.python.org/downloads/) and tick **Add python.exe to PATH**. |
 | **curl** | Linux, macOS and Synology only. Preinstalled nearly everywhere. |
 
-> **Windows:** run `python --version` before installing. If it opens the Microsoft Store instead of printing a version, an App Execution Alias is shadowing a real install — disable it under *Settings → Apps → Advanced app settings → App execution aliases*. Left in place, the installer can't generate a secret key and the backend starts with an empty one.
+> **Windows:** run `python --version` before installing. If it opens the Microsoft Store instead of printing a version, an App Execution Alias is shadowing a real install. Disable it under *Settings → Apps → Advanced app settings → App execution aliases*. Left in place, the installer can't generate a secret key and the backend starts with an empty one.
 
-Everything else — PostgreSQL, Nginx and the app — runs in containers pulled from [GHCR](https://github.com/t-veera/mini-plm/pkgs/container/mini-plm). Nothing is installed system-wide, and the images are public, so no login or token is needed.
+Everything else (PostgreSQL, Nginx and the app) runs in containers pulled from [GHCR](https://github.com/t-veera/mini-plm/pkgs/container/mini-plm). Nothing is installed system-wide, and the images are public, so no login or token is needed.
 
 ---
 
