@@ -25,6 +25,7 @@ Mini-PLM fixes this:
 - **A traceability matrix.** Upload PRD, architecture, risk, spec, verification, and validation docs. Mini-PLM builds a live lineage graph and marks each item green, yellow, or red based on whether it traces through to a passing test.
 - **A dynamic BOM.** Cost rolls up automatically from hardware files and uploaded BOM spreadsheets, split into Electronics, Mechanical, and Misc, and exports to CSV.
 - **Self-hosted.** Runs on Docker. Deploy it on a NAS, a VPS, or a spare laptop.
+- **Your files stay yours.** Every upload is written to a real folder on your own server, in the structure you built, under the names you gave it. Uninstalling Mini-PLM does not touch a single one of them: the tool is disposable, your work was never inside it.
 
 ---
 
