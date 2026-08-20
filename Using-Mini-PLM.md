@@ -15,6 +15,9 @@ After logging in, you'll see the main workspace:
 - **Toolbar** (top-right) has icons for adding 💿 iterations, ⛩ stages, uploading files, toggling views, and opening the BOM view.
 - **File browser** (left panel) lists your iterations and stages as expandable containers, with files inside each.
 - **Preview panel** (right panel) shows the selected file with an in-browser preview.
+- **Expand control** (top right of the preview, BOM and Traceability views) collapses the left panel so the content takes the whole window. Click it again to bring the panel back. It sits in the same corner in all three views.
+
+The left panel is draggable, and its width is shared across Files, BOM and Traceability — set it once and it stays put when you switch views.
 
 ---
 
@@ -153,23 +156,43 @@ To attach a child file: right-click the parent file in the file browser, select 
 
 ---
 
-## Moving files between containers
+## Moving and copying between containers
 
-**In-progress**
+Right-click a file or a folder and choose **Copy to iteration/stage…** or **Move to iteration/stage…**, then pick the destination. Folders carry their whole subtree with them, nesting intact.
+
+Copy leaves the original where it is; move does not. Either way the file keeps its revision history.
 
 ---
 
 ## Right-click context menu
 
-Right-clicking a file opens:
+Right-clicking a **file** opens:
 
 | Option | What it does |
 |---|---|
-| Upload Child File | Attach a related file under this one |
-| Move | Move to a different iteration or stage |
-| Set Quantity | Set part quantity |
-| Set Price | Set per-unit price |
+| Upload Revision | Upload a new version of this file |
+| Upload File | Attach a related child file under this one |
+| Download | Download the selected revision |
+| Copy to iteration/stage… | Copy it into another container, leaving the original |
+| Move to iteration/stage… | Move it into another container |
+| Rename | Rename the file |
+| Set Quantity | Set part quantity (hardware files only) |
+| Set Price | Set per-unit cost (hardware files only) |
 | Remove | Delete the file and its children |
+
+Right-clicking a **folder** opens:
+
+| Option | What it does |
+|---|---|
+| Download as Zip | Download the folder and everything under it |
+| Upload File Here | Upload straight into this folder |
+| New Subfolder | Create a folder inside it |
+| Copy to iteration/stage… | Copy the folder and its subtree into another container |
+| Move to iteration/stage… | Move the folder and its subtree |
+| Rename | Rename the folder |
+| Delete Folder | Delete it, with confirmation if it isn't empty |
+
+Quantity and price options are hidden for source, text and document files, which are never manufacturable parts.
 
 ---
 

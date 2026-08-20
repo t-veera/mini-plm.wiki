@@ -12,7 +12,7 @@ In build order. Each one is finished before the next starts.
 
 **Doc-type detection coverage.** Document types are detected from the filename. Real-world names routinely miss the keyword set and land as unmatched, so the document uploads and previews fine but never reaches the matrix. Broaden the keywords, make deliberate exclusions explicit, and surface unmatched files in the UI rather than only in the server log.
 
-**Edge connections and link parsing.** Documents that index correctly but produce no connections between them, leaving nodes with no lineage. Improve reference detection across both markdown and spreadsheets, and make manual linking easier for the cases where the parser genuinely can't infer a link.
+**Edge connections and link parsing.** Documents that index correctly but produce no connections between them, leaving nodes with no lineage. Improve reference detection across both markdown and spreadsheets. Manual linking is the fallback and is now quick — search, then click or press Enter — so what remains is getting the parser to infer more of these unaided.
 
 ### 2. Complete Dashboard 4 — Release Gate Control
 
@@ -58,6 +58,10 @@ Wanted, but not blocking the sequence above.
 
 ## Done
 
+- Full-width toggle: collapse the left panel from the top right of the Files, BOM or Traceability view, and restore it from the same place
+- Manual traceability links by search: find an item by ID or title and link it by click, or by ↑ ↓ and Enter; hand-drawn links render dashed
+- Readable matrix connectors: they persist when a card is clicked so a link can be followed by scrolling, two documents naming each other draw one line instead of two, and backward links no longer loop across the canvas
+- Copy and move across iterations and stages, including whole folder subtrees
 - Automatic revision control
 - BOM view with DXF and child file linking
 - Markdown preview with revision switching

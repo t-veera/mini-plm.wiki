@@ -41,7 +41,7 @@ Run the update script for your platform:
 curl -sSL https://raw.githubusercontent.com/t-veera/mini-plm/main/install/linux/update.sh | bash
 
 # macOS
-curl -sSL https://raw.githubusercontent.com/t-veera/mini-plm/main/install/macos/update.sh | bash
+curl -sSL https://raw.githubusercontent.com/t-veera/mini-plm/main/install/mac/update.sh | bash
 ```
 
 For Windows, open PowerShell:

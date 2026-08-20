@@ -110,21 +110,22 @@ Update `CSRF_TRUSTED_ORIGINS` to match:
 
 ## Development mode
 
-For local dev, the backend falls back to SQLite when `DATABASE_URL` isn't set:
+Most development happens in Docker — see [Installation → For developers](Installation#for-developers). To run the two halves directly on your machine instead, the backend falls back to SQLite when `DATABASE_URL` isn't set:
 
 ```bash
-cd mpp_backend
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
+
+Run these from the **repository root**, not from `mpp_backend/` — that directory is the Django settings package (`settings.py`, `urls.py`, `wsgi.py`), while `manage.py` and `requirements.txt` live at the root.
 
 Frontend dev server:
 
 ```bash
 cd mpp_frontend
 npm install
-npm run dev
+npm start
 ```
 
 The frontend proxies API requests to `http://localhost:8000` in development.

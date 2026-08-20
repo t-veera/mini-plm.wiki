@@ -27,7 +27,11 @@ You can show anywhere from 2 to 6 of these columns at once. Toggle them in the l
 
 **Filters:** All, Errors only (hides green), or Unmitigated risks (risk items with no test anywhere downstream, regardless of color). You can also filter by subsystem, or search by tag, title, or subsystem.
 
-**Node inspector:** click any card to open a side panel with its details, upstream and downstream lineage, the raw source excerpt, and the full source document rendered inline.
+**Connectors:** hover a card to trace its direct parents and children. Click to pin them, so the lines stay while you scroll to wherever a link lands — moving the pointer away no longer erases what you were following. Two documents that each name the other draw one connector, not two, and a link pointing back across the columns is routed the short way round instead of looping over the canvas. Solid means the document declared it; dashed means someone drew it by hand.
+
+**Node inspector:** click any card to open a side panel with its details, upstream and downstream lineage, the raw source excerpt, and the full source document rendered inline. Close it with the × in its corner, by pressing **Escape**, or by clicking any empty space on the canvas.
+
+**Link to…** at the bottom of the inspector links the open item to any other. Type part of an ID or title, then click a result or drive the list with **↑ ↓ and Enter**. The picked item becomes downstream of the open one; to go the other way, open the other item instead. Items already linked to this one are left out of the results. Hand-drawn links can be removed again from the Upstream and Downstream lists just above.
 
 ---
 
@@ -109,6 +113,10 @@ Miss any one and everything above it goes red. Architecture and spec items need 
 
 ### 6. Where documents live
 
-Upload a doc into the stage or iteration it belongs to. The matrix walks the continuous IIL order (I1 → I2 → I3 → S1 → I4...). For each of the six doc types, it uses the newest document at or before the container you're viewing, and inherits forward otherwise. Re-upload a doc into a later container only when it actually changes. Until then, the matrix marks the earlier one as inherited.
+Upload a doc into the stage or iteration it belongs to. **A container shows only the documents uploaded into it.** A doc type with nothing indexed where you're standing reads as an empty column.
+
+There is deliberately no inheritance from earlier containers. An iteration's scope routinely diverges from the one before it — requirements dropped, a different direction taken — so showing I2's requirements while you're viewing I3 would present superseded content as if it still applied. An empty column is the more honest answer: it says the document hasn't been uploaded here yet. To carry a document forward, upload it into the later container.
+
+The continuous IIL order (I1 → I2 → I3 → S1 → I4...) still matters for status: a passing test older than the item it covers leaves that item yellow rather than green, because the item has changed since it was last verified.
 
 Re-uploading the same filename creates a revision and reindexes automatically. Byte-identical re-uploads are skipped.

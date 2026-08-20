@@ -55,7 +55,7 @@ curl -sSL https://raw.githubusercontent.com/t-veera/mini-plm/main/install/linux/
 
 **macOS:**
 ```bash
-curl -sSL https://raw.githubusercontent.com/t-veera/mini-plm/main/install/macos/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/t-veera/mini-plm/main/install/mac/install.sh | bash
 ```
 
 **Windows (PowerShell):**

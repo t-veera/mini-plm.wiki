@@ -8,7 +8,15 @@ Each platform has a one-liner install script that handles everything. The script
 
 ## Prerequisites
 
-[Docker Desktop](https://docs.docker.com/get-docker/) must be installed before running any of the scripts below. That link will take you to the installer for your operating system.
+| | Requirement |
+|---|---|
+| **Docker** | [Docker Desktop](https://docs.docker.com/get-docker/) on macOS and Windows. On a Linux server, Docker Engine with the Compose plugin is enough — Desktop isn't required. |
+| **Python 3** | The installer uses it to unpack the release and generate your `SECRET_KEY`. Preinstalled on macOS, most Linux distributions and Synology DSM. On Windows, install from [python.org](https://www.python.org/downloads/) and tick **Add python.exe to PATH**. |
+| **curl** | Linux, macOS and Synology only. Preinstalled nearly everywhere. |
+
+> **Windows:** run `python --version` before installing. If it opens the Microsoft Store instead of printing a version, an App Execution Alias is shadowing a real install — disable it under *Settings → Apps → Advanced app settings → App execution aliases*. Left in place, the installer can't generate a secret key and the backend starts with an empty one.
+
+Everything else — PostgreSQL, Nginx and the app — runs in containers pulled from [GHCR](https://github.com/t-veera/mini-plm/pkgs/container/mini-plm). Nothing is installed system-wide, and the images are public, so no login or token is needed.
 
 ---
 
@@ -30,12 +38,12 @@ curl -sSL https://raw.githubusercontent.com/t-veera/mini-plm/main/install/linux/
 
 **Install:**
 ```bash
-curl -sSL https://raw.githubusercontent.com/t-veera/mini-plm/main/install/macos/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/t-veera/mini-plm/main/install/mac/install.sh | bash
 ```
 
 **Update:**
 ```bash
-curl -sSL https://raw.githubusercontent.com/t-veera/mini-plm/main/install/macos/update.sh | bash
+curl -sSL https://raw.githubusercontent.com/t-veera/mini-plm/main/install/mac/update.sh | bash
 ```
 
 ---
@@ -90,10 +98,12 @@ After that, you're in the main workspace.
 ```bash
 git clone https://github.com/t-veera/mini-plm.git
 cd mini-plm
-docker compose -f docker-compose-dev.yml up --build
+docker compose up --build
 ```
 
-The dev compose uses bind mounts and runs Django with `runserver`. Changes reload without rebuilding.
+`docker-compose.yml` and `docker-compose.override.yml` are merged automatically, so there's no `-f` flag. This builds the images locally rather than pulling them, bind-mounts the source, and puts Nginx in front so the app is on <http://localhost>.
+
+The React frontend hot-reloads on save. The Django backend runs under gunicorn, so Python changes need `docker compose restart backend` before they take effect.
 
 ---
 
