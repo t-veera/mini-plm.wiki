@@ -98,15 +98,29 @@ See [Installation → Uninstalling](Installation#uninstalling) for the same thin
 
 ## Troubleshooting
 
-**CSRF error on login.**
+**CSRF error on login (403).**
 
-`CSRF_TRUSTED_ORIGINS` doesn't include the URL you're hitting Mini-PLM from. Add it to the backend environment in `docker-compose-prod.yml`:
+`CSRF_TRUSTED_ORIGINS` doesn't list the exact address you're opening Mini-PLM from.
+
+**1. Open the file.** It's `docker-compose-prod.yml` in the directory you installed to. Default is `~/mini-plm/` (`%USERPROFILE%\mini-plm\` on Windows, `/volume1/docker/mini-plm/` on a NAS). Forgotten where you put it? `cat ~/.config/mini-plm/location`, or `Get-Content "$env:APPDATA\mini-plm\location.txt"` on Windows.
+
+**2. Find the `environment:` block** under `backend:` and edit the `CSRF_TRUSTED_ORIGINS` line to include the address in your browser's address bar:
 
 ```yaml
-- CSRF_TRUSTED_ORIGINS=http://your-server-ip,http://your-domain.com
+  backend:
+    environment:
+      - CSRF_TRUSTED_ORIGINS=http://localhost:8080,http://192.168.1.50:8080
 ```
 
-Include the scheme (`http://` or `https://`). Restart the stack.
+Comma-separated, no spaces. **Include the scheme** (`http://` or `https://`); this is the usual mistake. The port must match too, so `http://192.168.1.50` and `http://192.168.1.50:8080` are different origins as far as Django is concerned.
+
+**3. Apply it** from that directory:
+
+```bash
+docker compose -f docker-compose-prod.yml up -d
+```
+
+Use `up -d`, not `restart`. Environment variables are only read when a container is created, so a restart re-runs the old values and nothing changes.
 
 **Backend won't start / "db unhealthy" in logs.**
 

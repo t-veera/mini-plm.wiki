@@ -210,9 +210,53 @@ The React frontend hot-reloads on save. The Django backend runs under gunicorn, 
 
 ---
 
+## Changing settings after installation
+
+Every setting below lives in one file: **`docker-compose-prod.yml`, in the directory you chose during install.**
+
+**Finding that file.** If you took the default it is `~/mini-plm/docker-compose-prod.yml`, or `%USERPROFILE%\mini-plm\docker-compose-prod.yml` on Windows, or `/volume1/docker/mini-plm/docker-compose-prod.yml` on a NAS. If you chose somewhere else and can't remember, the installer wrote it down:
+
+```bash
+cat ~/.config/mini-plm/location          # Linux, macOS, Synology
+```
+```powershell
+Get-Content "$env:APPDATA\mini-plm\location.txt"    # Windows
+```
+
+**Opening it.** It is a plain text file. Any editor works: `nano docker-compose-prod.yml`, VS Code, Notepad. The settings sit under `backend:` → `environment:`, as a list of `- NAME=value` lines:
+
+```yaml
+  backend:
+    platform: linux/amd64
+    image: ghcr.io/t-veera/mini-plm:main-backend
+    volumes:
+      - ./mpp_files:/app/mpp_files
+      - static_volume:/app/staticfiles
+    expose:
+      - "8000"
+    environment:                                    # <-- the block you want
+      - DEBUG=False
+      - DJANGO_ALLOWED_HOSTS=*
+      - DATABASE_URL=postgres://postgres:postgres@db:5432/mini_plm
+      - CSRF_TRUSTED_ORIGINS=http://localhost,http://127.0.0.1,http://192.168.1.50:8080
+      - SECRET_KEY=a-long-random-string-the-installer-generated
+```
+
+Edit a value in place, or add a new `- NAME=value` line to that list. Keep the indentation identical to the lines around it: YAML cares, and a misaligned line stops the container from starting.
+
+**Applying the change.** Nothing takes effect until you recreate the container. From the same directory:
+
+```bash
+docker compose -f docker-compose-prod.yml up -d
+```
+
+`restart` is not enough on its own, because environment variables are read when a container is created. `up -d` notices the file changed and replaces the container. Your data is untouched by this.
+
+---
+
 ## Environment variables
 
-These are set automatically by the install scripts. If you need to change them after installation, edit `docker-compose-prod.yml` in your Mini-PLM directory.
+All of these live in the `environment:` block described above.
 
 | Variable | Default | Description |
 |---|---|---|
@@ -229,20 +273,45 @@ These are set automatically by the install scripts. If you need to change them a
 
 ## Deploying on a custom domain
 
-If you're putting Mini-PLM at `https://plm.yourcompany.com`:
+Say you're putting Mini-PLM at `https://plm.yourcompany.com`. Open `docker-compose-prod.yml` in your install directory (see [Changing settings after installation](#changing-settings-after-installation) if you're not sure where that is) and find the `environment:` block under `backend:`.
 
-1. Set `CSRF_TRUSTED_ORIGINS` to include your domain:
-   ```yaml
-   - CSRF_TRUSTED_ORIGINS=https://plm.yourcompany.com
-   ```
+**Change this:**
 
-2. If using HTTPS, turn on secure cookies:
-   ```yaml
-   - CSRF_COOKIE_SECURE=True
-   - SESSION_COOKIE_SECURE=True
-   ```
+```yaml
+    environment:
+      - DEBUG=False
+      - DJANGO_ALLOWED_HOSTS=*
+      - DATABASE_URL=postgres://postgres:postgres@db:5432/mini_plm
+      - CSRF_TRUSTED_ORIGINS=http://localhost,http://127.0.0.1,http://192.168.1.50:8080
+      - SECRET_KEY=your-generated-key
+```
 
-3. Point your external reverse proxy or load balancer at the Nginx container on the port you chose during installation.
+**To this:**
+
+```yaml
+    environment:
+      - DEBUG=False
+      - DJANGO_ALLOWED_HOSTS=plm.yourcompany.com
+      - DATABASE_URL=postgres://postgres:postgres@db:5432/mini_plm
+      - CSRF_TRUSTED_ORIGINS=https://plm.yourcompany.com
+      - CSRF_COOKIE_SECURE=True
+      - SESSION_COOKIE_SECURE=True
+      - SECRET_KEY=your-generated-key
+```
+
+Three things worth getting right:
+
+* **Include the scheme.** `https://plm.yourcompany.com`, not `plm.yourcompany.com`. Django rejects an origin without one, and this is the single most common cause of a 403 on login.
+* **Only set the two `_SECURE` lines if you actually serve HTTPS.** They tell the browser to send cookies over HTTPS only, so on a plain `http://` site they lock you out of your own login.
+* **Leave `SECRET_KEY` alone.** Changing it logs everybody out.
+
+Then apply it and point your reverse proxy or load balancer at the Nginx container on the port you chose during installation:
+
+```bash
+docker compose -f docker-compose-prod.yml up -d
+```
+
+If login now returns a 403, the origin in the error and the one in `CSRF_TRUSTED_ORIGINS` differ somewhere: scheme, port, or a `www.` prefix. They have to match exactly.
 
 ---
 

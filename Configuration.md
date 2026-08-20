@@ -1,6 +1,29 @@
 # Configuration
 
-Mini-PLM is configured through environment variables in the Docker Compose file.
+Mini-PLM is configured through environment variables, and every one of them lives in a single file.
+
+## The file you edit
+
+**`docker-compose-prod.yml`, in the directory you chose when you installed.**
+
+If you took the default that's `~/mini-plm/docker-compose-prod.yml`, `%USERPROFILE%\mini-plm\docker-compose-prod.yml` on Windows, or `/volume1/docker/mini-plm/docker-compose-prod.yml` on a NAS. If you picked somewhere else and can't remember, the installer recorded it:
+
+```bash
+cat ~/.config/mini-plm/location          # Linux, macOS, Synology
+```
+```powershell
+Get-Content "$env:APPDATA\mini-plm\location.txt"    # Windows
+```
+
+It's a plain text file, so any editor will do. Backend settings sit under `backend:` → `environment:` as a list of `- NAME=value` lines; database settings sit under `db:` → `environment:`. Match the surrounding indentation exactly, because YAML is whitespace-sensitive and a misaligned line stops the container starting.
+
+**After any change**, from that same directory:
+
+```bash
+docker compose -f docker-compose-prod.yml up -d
+```
+
+A plain `restart` won't do it. Environment variables are read when a container is created, so the container has to be recreated. `up -d` sees the file changed and does exactly that, leaving your data alone.
 
 ---
 
@@ -39,14 +62,23 @@ If you're running the backend separately or behind a different proxy, you may ne
 
 The Docker Compose file ships HTTP-only. Two ways to add HTTPS:
 
-**External reverse proxy (easier).** Put Caddy, Traefik, or your hosting provider's load balancer in front of the Nginx container. Then set:
+**External reverse proxy (easier).** Put Caddy, Traefik, or your hosting provider's load balancer in front of the Nginx container. Then edit the `backend:` → `environment:` block of `docker-compose-prod.yml` so it reads:
 
 ```yaml
-environment:
-  - CSRF_TRUSTED_ORIGINS=https://plm.yourcompany.com
-  - CSRF_COOKIE_SECURE=True
-  - SESSION_COOKIE_SECURE=True
+  backend:
+    environment:
+      - DEBUG=False
+      - DJANGO_ALLOWED_HOSTS=plm.yourcompany.com
+      - DATABASE_URL=postgres://postgres:postgres@db:5432/mini_plm
+      - CSRF_TRUSTED_ORIGINS=https://plm.yourcompany.com
+      - CSRF_COOKIE_SECURE=True
+      - SESSION_COOKIE_SECURE=True
+      - SECRET_KEY=leave-your-existing-key-here
 ```
+
+Then `docker compose -f docker-compose-prod.yml up -d`.
+
+Only add the two `_SECURE` lines once HTTPS actually works. They stop the browser sending cookies over plain HTTP, so setting them too early locks you out of your own login screen.
 
 **Modify Nginx directly.** Add SSL certificate volumes and update the Nginx config to listen on 443.
 
@@ -92,19 +124,30 @@ nginx:
 
 ## Changing the port
 
-Default is port 80. Change it in the Nginx port mapping:
+The installer sets this for you, defaulting to `8080`. To change it afterwards, two places in `docker-compose-prod.yml` have to agree.
+
+**First**, the `nginx:` service near the top of the file. Change only the number on the **left** of the colon: that is the port on your machine. The `80` on the right is inside the container and stays as it is.
 
 ```yaml
-nginx:
-  ports:
-    - "8080:80"
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "9000:80"        # was "8080:80"
 ```
 
-Update `CSRF_TRUSTED_ORIGINS` to match:
+**Second**, the `backend:` → `environment:` block, so the new port is a trusted origin. Django compares the whole origin including the port, so a mismatch here is a 403 on login and nothing else:
 
 ```yaml
-- CSRF_TRUSTED_ORIGINS=http://localhost:8080
+      - CSRF_TRUSTED_ORIGINS=http://localhost:9000,http://192.168.1.50:9000
 ```
+
+Then apply it:
+
+```bash
+docker compose -f docker-compose-prod.yml up -d
+```
+
+Mini-PLM is now on `http://localhost:9000`. If you made a browser shortcut, update it too, since it points at the old port.
 
 ---
 
