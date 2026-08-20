@@ -97,7 +97,35 @@ If the page doesn't load, Docker is usually still starting. Wait thirty seconds 
 
 ---
 
-## Where it installs
+## Giving it a taskbar icon
+
+Mini-PLM lives at a URL, so your browser can turn it into something that launches like a normal desktop app: its own window, the Mini-PLM icon, no address bar.
+
+| Browser | How |
+|---|---|
+| **Chrome** | Open Mini-PLM, then ⋮ → **Cast, save and share** → **Install page as app**. Older versions: ⋮ → **More tools** → **Create shortcut**, tick **Open as window**. |
+| **Edge** | Open Mini-PLM, then ⋯ → **Apps** → **Install this site as an app**. |
+| **Safari** | Open Mini-PLM, then **File** → **Add to Dock**. |
+| **Firefox** | No app install. Bookmark it, or right-click the tab and choose **Pin Tab**. |
+
+Chrome and Edge offer to pin it to the taskbar afterwards, and it turns up in the Start menu or Launchpad like any other program. The icon comes from the app's own manifest, so you get the torii mark rather than a generic globe.
+
+This only makes a shortcut. Mini-PLM runs in the background regardless, and the shortcut neither starts nor stops it.
+
+---
+
+## Choosing where it installs
+
+The installer asks where to keep your files before it does anything else. This directory holds every file you upload, so put it where you have room and where your backups already run. It does not have to be on your system drive.
+
+```
+D:\mini-plm                     Windows, second drive
+/mnt/storage/mini-plm           Linux, a mounted data disk
+/Volumes/Work/mini-plm          macOS, an external drive
+/volume2/docker/mini-plm        Synology, whichever volume has the space
+```
+
+Paths with spaces are fine, and `~` works. The installer records the location, so the update script finds it later without asking. If you press Enter you get these defaults:
 
 | Platform | Install directory | Your files |
 |---|---|---|
@@ -107,11 +135,21 @@ If the page doesn't load, Docker is usually still starting. Wait thirty seconds 
 
 `mpp_files` is the one to back up. It holds every uploaded file in the folder structure you built, and it reads fine with or without Mini-PLM running.
 
+> **On an external drive:** mount it before Docker starts, or the containers come up against an empty folder. On Windows and macOS you may also need to add the location under *Docker Desktop → Settings → Resources → File sharing*.
+
+---
+
+## After a reboot
+
+**You don't install or run anything again.** All four containers use `restart: unless-stopped`, so Docker brings them back on its own when the machine comes up. Open the same address and carry on.
+
+The only dependency is Docker itself starting. On Windows and macOS that means Docker Desktop launching at login, which is the default: check *Settings → General → Start Docker Desktop when you sign in*. On Linux, `sudo systemctl enable docker`. Nothing runs while Docker is closed.
+
+If the page doesn't load after a restart, Docker is usually still coming up. Wait, refresh, and if it still fails run `docker compose -f docker-compose-prod.yml ps` in your install directory to see what the containers are doing.
+
 ---
 
 ## Day to day
-
-Mini-PLM starts itself with your machine. All four containers use `restart: unless-stopped`, so once Docker is running they come back on their own after a reboot. On Windows and macOS, set Docker Desktop to start at login, because nothing runs while Docker is closed.
 
 To control it by hand, open a terminal in your install directory:
 

@@ -57,6 +57,18 @@ No. Mini-PLM runs in the background as Docker containers and you use it through 
 
 It starts with your machine, since the containers use `restart: unless-stopped`. On Windows and macOS that depends on Docker Desktop being set to start at login.
 
+**Do I have to reinstall after a reboot?**
+
+No. Nothing to run again. Docker restarts the containers by itself, so you just open the same address. The only requirement is that Docker itself starts: on Windows and macOS check *Docker Desktop → Settings → General → Start Docker Desktop when you sign in*, and on Linux run `sudo systemctl enable docker`.
+
+**Can I put it on a different drive instead of C:?**
+
+Yes. The installer asks where to keep your files before it does anything, and you can give it any path: `D:\mini-plm`, `/mnt/storage/mini-plm`, `/volume2/docker/mini-plm`. Press Enter for the default. The update script remembers the location, so it finds a custom install without being told. If it's an external drive, mount it before Docker starts.
+
+**Can I get a taskbar or dock icon for it?**
+
+Yes, through your browser. In Chrome: ⋮ → **Cast, save and share** → **Install page as app**. In Edge: ⋯ → **Apps** → **Install this site as an app**. In Safari: **File** → **Add to Dock**. It gets its own window and the Mini-PLM icon. See [Installation → Giving it a taskbar icon](Installation#giving-it-a-taskbar-icon).
+
 **How do I stop or restart it?**
 
 From your install directory (`~/mini-plm`, or `/volume1/docker/mini-plm` on a NAS):
