@@ -1,210 +1,187 @@
-# IIL in practice
+## IIL in practice
 
 This page walks through a concrete example of the Integrated Innovation Lifecycle applied to a real product, showing what files get created, what decisions get made, and how Mini-PLM organizes it all.
 
 ---
 
-## Example: Solar-powered mill controller
+## Example: InkFrame, a wall-mounted e-paper reader
 
-A solar-powered grain mill controller that runs without batteries, powered directly by a solar panel. It monitors voltage and current in real time, adjusts motor speed based on available power, and has a simple operator UI.
+InkFrame is an open-source, DRM-free, repairable e-paper reader that hangs on a wall and runs on a battery. It runs a fork of the CrossPoint firmware on an ESP32-S3-N16R8 driving a Waveshare 5.83-inch panel, with a custom carrier PCB, a five-way tactile switch, and TP4056 charging with an MT3608 boost stage.
 
-This product spans firmware, electronics, and mechanical design. Exactly the kind of cross-domain project IIL was built for.
+This product spans firmware, electronics, and mechanical design, built by a small team with no PMO. Exactly the kind of cross-domain project IIL was built for.
 
-It ran as three phases, closed by three stage gates:
-
-```
-Proof of concept        I1 → I2 → I3           → ⛩ S1
-Prototype 2             I4 → I5                → ⛩ S2
-Pilot / production      I6 → I7 → I8 → I9      → ⛩ S3   → Pv1
-```
-
-A phase name is a label on a stage's worth of iterations, not on a single iteration — and the number of iterations inside a phase is not fixed. A well-understood phase might close in one iteration; a phase full of surprises might take five. The methodology doesn't prescribe a cadence, only the checkpoint. Here it went three, then two, then four, and the reasons are in the notes below each gate.
-
-Individual iterations get short engineering labels — what was built or tested — rather than business-phase names. The phase is the thing above them.
+Repo: [github.com/t-veera/inkframe-reader](https://github.com/t-veera/inkframe-reader) · Full write-up: [IIL whitepaper](https://github.com/t-veera/mini-plm)
 
 ---
 
-## Phase 1 — Proof of concept (I1–I3, closed by S1)
+## Stage 1: Concept and early prototyping
 
-### 💿 I1 — Breadboard solar-to-motor test
+### 💿 I1: Proof of concept
 
-Can we run a motor directly from solar power and control it?
+Can a fork of CrossPoint run on the ESP32-S3 and drive the panel from battery power at all?
+
+Files uploaded to I1:
 
 | File | Type | Purpose |
-|---|---|---|
-| `poc_solar_motor.ino` | Firmware | Basic Arduino sketch testing direct solar-to-motor |
-| `solar_panel_test_data.csv` | Data | Voltage/current measurements across light conditions |
-| `concept_notes.md` | Docs | Design rationale, constraints, open questions |
+| --- | --- | --- |
+| `inkframe_poc.ino` | Firmware | CrossPoint fork bring-up on ESP32-S3-N16R8; basic e-ink refresh |
+| `panel_power_test_data.csv` | Data | Refresh current draw across battery voltage levels |
+| `1_PRD.md` | Docs | First pass at user needs, including an early draft of the 30-day battery-life requirement |
 
-Outcome: Direct solar operation is viable. Power fluctuations need active management.
+Outcome: Direct battery operation works, but the refresh current spike is the dominant draw. Power management needs its own design pass, not an afterthought.
 
 ---
 
-### 💿 I2 — STM32 platform with current sensing
+### 💿 I2: Initial prototype
 
-Move to a proper microcontroller, add current sensing.
+Move off the breadboard, add charging, name the power boundary as its own thing.
+
+Files uploaded to I2:
 
 | File | Type | Purpose |
-|---|---|---|
-| `controller_v2.cpp` | Firmware | STM32F303 with PWM motor control |
-| `sensor_board_v1.kicad_sch` | Schematic | First PCB with INA219 current/voltage sensor |
-| `enclosure_concept.step` | Mechanical | Initial enclosure, rough dimensions |
-| `prototype_test_report.pdf` | Test report | Integration results, sensor accuracy |
+| --- | --- | --- |
+| `controller_v2.cpp` | Firmware | TP4056 charge management, MT3608 boost stage bring-up |
+| `carrier_board_v1.kicad_sch` | Schematic | First custom carrier PCB |
+| `2_SYS_ARCH.md` | Docs | `BLOCK-ELE-02` (power) and `IFACE-ELE-02` (battery-to-MCU rail, 3.3 V ±5%, 500 mA peak) defined |
+| `3_RISK_FMEA.md` | Docs | `RISK-ELE-04` (refresh spike brown-out, RPN 72) and `RISK-ELE-01` (SDMMC signal integrity, RPN 80) opened against the interface |
 
-Outcome: Sensor accuracy is improved. Motor stalls during cloud cover transitions; control algorithm needs work.
+Outcome: The interface and its risks are named before a single production board is ordered. From I2 onward, there's something for the linter's `UNANALYZED_INTERFACE` check to verify against.
 
 ---
 
-### 💿 I3 — Stall fix and operator UI
+### 💿 I3: Prototype refinement
 
-Fix the stall issue, add operator UI, get it demo-ready.
+Close the power chain on the bench.
+
+Files uploaded to I3:
 
 | File | Type | Purpose |
-|---|---|---|
-| `controller_v3.cpp` | Firmware | Revised algorithm with soft-start and cloud handling |
-| `sensor_board_v2.kicad_sch` | Schematic | Updated PCB with better power filtering |
-| `enclosure_v2.step` | Mechanical | Refined enclosure with ventilation |
-| `ui_mockup.pdf` | Design | Operator display layout |
-| `dv3_test_results.csv` | Data | Full-day solar operation metrics |
-| `user_feedback_notes.md` | Docs | Field operator feedback |
+| --- | --- | --- |
+| `controller_v3.cpp` | Firmware | Brown-out watchdog addressing `RISK-ELE-04` |
+| `4_SRS.md` | Docs | `SRS-ELE-01`: SDMMC remap and trace-length spec (final pin assignment left as `TBD`, pending socket confirmation) |
+| `5_VERIFICATION.xlsx` | Test report | `VER-ELE-09`: rail minimum measured 3.18 V against a 3.1 V criterion. **PASS**, 2026-03-14 |
+| `five_way_switch_mount.step` | Mechanical | Tactile switch housing, first pass |
 
-Outcome: Runs a full day without stalling. Operator wants larger display text and a manual override switch.
+Outcome: The thirty-day battery requirement is closed on the bench. Every test above `PRD-SYS-03` passes, honestly.
 
 ---
 
-### ⛩ S1 — Stage gate review
+### ⛩ S1: Stage gate review
 
 Should we invest in optimizing this for production?
 
+Files uploaded to S1:
+
 | File | Type | Purpose |
-|---|---|---|
-| `s1_revision_report.pdf` | Review | Consolidated findings from I1–I3 |
-| `s1_risk_assessment.pdf` | Review | Risks: solar panel sizing, display cost, enclosure sealing |
-| `product_roadmap_v1.xlsx` | Planning | Timeline and resource plan for the next phase |
-| `cost_estimate_v1.xlsx` | Financial | BOM cost estimate at current design point |
+| --- | --- | --- |
+| `s1_revision_report.pdf` | Review | Consolidated findings from I1 through I3 |
+| `s1_risk_assessment.pdf` | Review | Status of `RISK-ELE-04` and `RISK-ELE-01` |
+| `product_roadmap_v1.xlsx` | Planning | Timeline and resource plan for Stage 2 |
 
-Decision: **Go.** Core concept validated. Move to optimization with focus on cost reduction and weather sealing.
+Decision: **Go.** Power chain verified end to end, architecture holds.
 
-*Three iterations to close this phase. The stall discovered in I2 needed a full iteration of its own to fix and re-test — that was I3, still inside the proof-of-concept phase, not a new one.*
+One thing this gate could not catch: `PRD-SYS-03` still carried no operating temperature range. Nothing in the chain below it had any reason to flag that yet, since it wasn't in scope, so nobody tested for it. That gap resurfaces after production. See below.
 
 ---
 
-## Phase 2 — Prototype 2 (I4–I5, closed by S2)
+## Stage 2: Optimization and pre-production
 
-### 💿 I4 — Custom PCB and cost reduction
+### 💿 I4: Advanced prototype
 
-Custom PCB, better BOM, improved power management.
+Consolidate onto a production-intent board, bring cost down.
+
+Files uploaded to I4:
 
 | File | Type | Purpose |
-|---|---|---|
-| `controller_v4.cpp` | Firmware | Optimized power management with MPPT-like tracking |
-| `main_board_v1.kicad_sch` | Schematic | Custom PCB replacing dev board + breakout approach |
-| `main_board_v1.kicad_pcb` | PCB layout | Board layout ready for fab |
-| `enclosure_v3.step` | Mechanical | Production-intent enclosure with IP54 sealing |
-| `enclosure_v3.dxf` | Manufacturing | Flat pattern for sheet metal fab |
-| `bom_v1.xlsx` | BOM | Full bill of materials with sourcing and pricing |
+| --- | --- | --- |
+| `controller_v4.cpp` | Firmware | Power management refinement |
+| `carrier_board_v2.kicad_pcb` | PCB layout | Production-intent carrier board, fab-ready |
+| `enclosure_v1.step` | Mechanical | Wall-mount enclosure, first pass |
+| `bom_v1.xlsx` | BOM | Bill of materials with sourcing |
 
-Outcome: Unit cost down 35% from moving off dev boards. Power efficiency up 20%.
+Outcome: Unit cost down from consolidating the breadboard plus breakout approach onto one board.
 
 ---
 
-### 💿 I5 — Display housing and firmware hardening
+### 💿 I5: Feature optimization
 
-Operator UI improvements, firmware hardening.
+Files uploaded to I5:
 
 | File | Type | Purpose |
-|---|---|---|
-| `controller_v5.cpp` | Firmware | Production-grade with watchdog and error recovery |
-| `display_module.step` | Mechanical | Larger display housing per operator feedback |
-| `ux_test_report.pdf` | Test report | Usability testing with 3 operators |
-| `integration_test_log.csv` | Data | 72-hour continuous operation data |
+| --- | --- | --- |
+| `controller_v5.cpp` | Firmware | Five-way switch UI polish, OTA update groundwork |
+| `integration_test_log.csv` | Data | Multi-day continuous operation bench log |
+| `ux_test_report.pdf` | Test report | Usability pass on the operator UI |
 
-Outcome: All operators completed tasks without help. Zero crashes in 72 hours.
+Outcome: Stable multi-day bench operation. UI usable without instructions.
 
 ---
 
-### ⛩ S2 — Stage gate review
+### ⛩ S2: Stage gate review
 
 Ready for final production work?
 
-| File | Type | Purpose |
-|---|---|---|
-| `s2_revision_report.pdf` | Review | Performance data, cost analysis, feedback summary |
-| `s2_cost_analysis.xlsx` | Financial | Per-unit cost at 100, 500, and 1000 unit runs |
-| `compliance_checklist.pdf` | Regulatory | CE/FCC pre-assessment |
-| `updated_roadmap.xlsx` | Planning | Final phase timeline |
-
 Decision: **Go.** Design meets performance and cost targets.
 
-*Two iterations this time. The custom board worked on the first spin and the cost target came in on I4, so the phase closed early. A respin would have added an iteration or two — same phase, same gate, just longer.*
+---
+
+## Stage 3: Final optimization and production readiness
+
+### 💿 I6: Platform migration
+
+The S3 hardware revision puts the display and SD card on one shared SPI bus, and the schematic moves the shared MOSI/DIN line from GPIO14 (proven on the breadboard build) to GPIO13, which sits next to the octal PSRAM pin range.
+
+Files uploaded to I6:
+
+| File | Type | Purpose |
+| --- | --- | --- |
+| `main_board_v2.kicad_sch` | Schematic | S3 revision: shared SPI bus, MOSI/DIN moved GPIO14 → GPIO13 |
+| `3_RISK_FMEA.md` (revised) | Docs | `RISK-ELE-01` re-checked against the new routing |
+| `display_shim.cpp` | Firmware | Display driver rebuilt on the proven GxEPD2 path |
+
+Outcome: A named risk against the interface is what made this the first thing anyone checked, instead of a blank-panel mystery discovered after flashing hardware. The gate for this iteration was narrower on purpose: "compiles clean, shim built on the proven path," checked before anyone touched a board. One iteration was enough, because the change was smaller and better understood than the power work had been.
 
 ---
 
-## Phase 3 — Pilot and production readiness (I6–I9, closed by S3)
+### 💿 I7: Release candidate
 
-### 💿 I6 — Stress and environmental testing
-
-| File | Type | Purpose |
-|---|---|---|
-| `controller_v6.cpp` | Firmware | Final firmware with OTA update capability |
-| `stress_test_report.pdf` | Test report | Temperature cycling, voltage spike/drop tests |
-| `thermal_cycling_data.csv` | Data | Chamber run, −10 °C to 60 °C |
-
-Outcome: Enclosure seal fails above 55 °C. Gasket material and board mounting both need changes.
-
----
-
-### 💿 I7 — Production-final board and DFM
+Files uploaded to I7:
 
 | File | Type | Purpose |
-|---|---|---|
-| `main_board_v2.kicad_sch` | Schematic | Production-final board with test points |
-| `main_board_v2.kicad_pcb` | PCB layout | Panelised layout, fiducials, DFM changes applied |
-| `dfm_review_notes.md` | Docs | Assembler feedback and the changes made from it |
-
-Outcome: Assembler flags two 0402 parts as hand-place risks; both swapped to 0603.
-
----
-
-### 💿 I8 — Pilot build on production tooling
-
-| File | Type | Purpose |
-|---|---|---|
-| `pilot_build_report.pdf` | Test report | 25-unit pilot run on production tooling |
-| `first_article_inspection.xlsx` | Quality | Dimensional and electrical FAI results |
-| `assembly_manual.pdf` | Docs | Step-by-step assembly instructions |
-| `enclosure_production.step` | Mechanical | Final production CAD with tolerances |
-| `enclosure_production.dxf` | Manufacturing | Production flat pattern |
-
-Outcome: 23 of 25 pass first time. Two failures traced to a connector seating step missing from the manual.
-
----
-
-### 💿 I9 — Release candidate
-
-| File | Type | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `controller_release.cpp` | Firmware | Release candidate, version locked |
 | `main_board_production.kicad_pcb` | PCB layout | Production Gerber-ready layout |
+| `enclosure_production.step` | Mechanical | Final production CAD with tolerances |
+| `assembly_manual.pdf` | Docs | Step-by-step assembly instructions |
 | `qc_checklist.pdf` | Quality | QC checklist for manufacturing |
-| `compliance_test_report.pdf` | Regulatory | CE/FCC test-house results |
-
-Outcome: Compliance passed. Assembly manual updated with the connector step from I8.
 
 ---
 
-### ⛩ S3 — Final stage gate review
+### ⛩ S3: Final stage gate review
+
+Files uploaded to S3:
 
 | File | Type | Purpose |
-|---|---|---|
-| `s3_final_review.pdf` | Review | Technical, financial, and market assessment |
-| `manufacturing_bom.xlsx` | BOM | Final BOM with approved suppliers and lead times |
-| `production_timeline.xlsx` | Planning | Manufacturing schedule and logistics |
-| `certification_status.pdf` | Regulatory | CE/FCC status and pending items |
+| --- | --- | --- |
+| `s3_final_review.pdf` | Review | Technical and manufacturing readiness assessment |
+| `manufacturing_bom.xlsx` | BOM | Final BOM with approved suppliers |
+| `production_timeline.xlsx` | Planning | Manufacturing schedule |
 
 Decision: **Approved for production. → Pv1**
 
-*Four iterations here, twice what the previous phase needed. The thermal failure in I6 and the pilot-build findings in I8 were the kind of thing no amount of prototyping predicts — which is exactly why the phase length isn't decided up front.*
+---
+
+## After Pv1: what validation caught that verification couldn't
+
+`6_VALIDATION.xlsx` holds `VAL-SYS-03`, which traces straight back to `PRD-SYS-03`, never to an SRS. Validation asks a different question than verification does: not "did we build it right," but "did we build the right thing."
+
+A three-unit field beta reported results on 2026-04-02. Two units reached day 30. **The third died on day 19.** It was mounted on a wall that gets the afternoon sun. The case had been running well above room temperature for hours every day, and at that temperature the battery was never going to hold a 30-day charge.
+
+Nothing was built wrong. Every bench test passed, honestly. `PRD-SYS-03` simply never had a temperature range in it, so the architecture never modeled heat, no risk was written for it, and nothing downstream had any reason to catch it.
+
+Mini-PLM's fourth linter rule, `VALIDATION_FAILURE`, fires on `VAL-SYS-03` and puts a banner up the whole chain beneath it: `VER-ELE-09` → `SRS-ELE-01` → `IFACE-ELE-02` / `BLOCK-ELE-02` → `PRD-SYS-03`. The fix isn't a firmware patch. `PRD-SYS-03` gets rewritten with an operating range, and the architecture and specs get re-derived against it in **I8**. Iteration numbering never resets, even after Pv1.
+
+This is the case worth keeping in mind: a correctly built wrong requirement is invisible to any process that only verifies. Verification never questions the requirement it's checking against. Validation is what closes that loop.
 
 ---
 
@@ -212,22 +189,16 @@ Decision: **Approved for production. → Pv1**
 
 At the end of this project, the workspace shows:
 
-```
-Solar Mill Controller
-├── 💿 I1  (3 files)   ┐
-├── 💿 I2  (4 files)   ├ Proof of concept
-├── 💿 I3  (6 files)   ┘
-├── ⛩ S1  (4 files — approved)
-├── 💿 I4  (6 files)   ┐ Prototype 2
-├── 💿 I5  (4 files)   ┘
-├── ⛩ S2  (4 files — approved)
-├── 💿 I6  (3 files)   ┐
-├── 💿 I7  (3 files)   ├ Pilot / production readiness
-├── 💿 I8  (5 files)   │
-├── 💿 I9  (4 files)   ┘
-└── ⛩ S3  (4 files — production approved)
-```
-
-Mini-PLM stores the iterations and the gates. The phase brackets on the right are the reading, not a separate object in the tool — a phase is simply the run of iterations between two gates, and you name it in the stage's own review documents.
-
-Every file is versioned. Every decision is documented. Every stage gate has a paper trail. If someone asks "why did you pick the INA219 over the INA226?" the answer is in the I2 test report, linked to the revision that made the switch.
+InkFrame Reader
+├── 💿 I1  (3 files)
+├── 💿 I2  (4 files)
+├── 💿 I3  (4 files)
+├── ⛩ S1  (3 files — approved)
+├── 💿 I4  (4 files)
+├── 💿 I5  (3 files)
+├── ⛩ S2  (approved)
+├── 💿 I6  (3 files)
+├── 💿 I7  (5 files)
+├── ⛩ S3  (3 files — production approved)
+├── Pv1
+└── 💿 I8  (in progress — PRD-SYS-03 revision, opened after field validation failure)
