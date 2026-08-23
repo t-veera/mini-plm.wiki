@@ -4,13 +4,13 @@ This page walks through a concrete example of the Integrated Innovation Lifecycl
 
 ---
 
-## Example: InkFrame, a wall-mounted e-paper reader
+## Example: InkFrame, e-paper reader
 
-InkFrame is an open-source, DRM-free, repairable e-paper reader that hangs on a wall and runs on a battery. It runs a fork of the CrossPoint firmware on an ESP32-S3-N16R8 driving a Waveshare 5.83-inch panel, with a custom carrier PCB, a five-way tactile switch, and TP4056 charging with an MT3608 boost stage.
+InkFrame is an open-source, DRM-free, repairable e-paper reader that runs on a battery. It runs a fork of the CrossPoint firmware on an ESP32-S3-N16R8 driving a Waveshare 5.83-inch panel, with a custom carrier PCB, a five-way tactile switch, and TP4056 charging with an MT3608 boost stage.
 
 This product spans firmware, electronics, and mechanical design, built by a small team with no PMO. Exactly the kind of cross-domain project IIL was built for.
 
-Repo: [github.com/t-veera/inkframe-reader](https://github.com/t-veera/inkframe-reader) · Full write-up: [IIL whitepaper](https://github.com/t-veera/mini-plm)
+Repo: [github.com/t-veera/inkframe-reader](https://github.com/t-veera/inkframe-reader) · 
 
 ---
 
