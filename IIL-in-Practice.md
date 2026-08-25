@@ -123,6 +123,20 @@ Files uploaded to I5:
 | `integration_test_log.csv` | Data | Multi-day continuous operation bench log |
 | `ux_test_report.pdf` | Test report | Usability pass on the operator UI |
 
+#### The exit criterion was wrong
+
+`VER-SYS-05` failed twice. The unit reset at 41 hours on the first run and 53 on the second. Two failures against the same number, and the obvious reading was a firmware stability problem.
+
+At ⛩ S2 the gate asked its required question before deciding anything: **is the exit criterion still valid?**
+
+It wasn't. Nobody could say where 72 hours had come from. It had been written during I4 planning, and it measured *continuous* operation — but InkFrame is a wall-mounted reader that sleeps between page refreshes and never runs continuously for three days in any real use. The criterion was measuring a quantity the product doesn't have. The resets were real, and they were happening in a mode the device would never be in.
+
+Not a pivot. A **requirement defect**, recorded in the S2 gate record: `VER-SYS-05` measured the wrong quantity and was never traced to a user need.
+
+The corrected criterion measures the duty cycle the product actually has — 200 refresh cycles across 14 days at the real sleep-to-wake ratio, battery unaided. I5 re-ran against it and passed. The two earlier FAILs stay in the record against the old criterion: re-running a test appends a result column rather than overwriting one, so the history is visible and the rightmost column is the current verdict.
+
+Worth sitting with: nothing was wrong with the device. Two rounds of firmware rework would have found nothing, because there was nothing to find. What was wrong was a number written in a planning meeting and never traced to anything.
+
 Outcome: Stable multi-day bench operation. UI usable without instructions.
 
 ---
@@ -130,6 +144,8 @@ Outcome: Stable multi-day bench operation. UI usable without instructions.
 ### ⛩ S2: Stage gate review
 
 Ready for final production work?
+
+**Exit-criterion validity:** `VER-SYS-05` invalid — measured continuous operation, a mode the product never enters. Requirement defect recorded; criterion corrected and re-run before this gate decided anything.
 
 Decision: **Go.** Design meets performance and cost targets.
 
