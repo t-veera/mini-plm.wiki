@@ -153,6 +153,8 @@ Files uploaded to I6:
 
 Outcome: A named risk against the interface is what made this the first thing anyone checked, instead of a blank-panel mystery discovered after flashing hardware. The gate for this iteration was narrower on purpose: "compiles clean, shim built on the proven path," checked before anyone touched a board. One iteration was enough, because the change was smaller and better understood than the power work had been.
 
+**A dormant stream is not a gap.** I5 and I6 contain no mechanical files at all. The enclosure was designed in I4 and isn't touched again until I7, because there was nothing it needed. Nobody invented mechanical work to keep the column occupied.
+
 ---
 
 ### 💿 I7: Release candidate

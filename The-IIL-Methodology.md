@@ -61,6 +61,14 @@ This is what stops an iteration running forever. IIL deliberately doesn't fix it
 
 One stated exception: I1 has no prior verification test to declare against, since nothing has been built yet. I1 closes on its proof-of-concept outcome; the exit-criterion discipline starts at I2.
 
+**Not every stream runs in every iteration.** An iteration is a slice of time, not a checklist of domains. A mechanical stream can have nothing to do in an iteration that is entirely about signal processing, and that is a correctly scoped iteration — not a planning error and not a sign the iteration was badly cut.
+
+- A dormant stream is normal. It doesn't need justifying at the gate.
+- Streams carry different amounts of work in the same iteration. Expected, not a balance problem to fix.
+- What matters is that the streams which *are* active run in parallel. Not that all of them are always active.
+
+The failure mode this exists to prevent is inventing filler work so every stream looks busy. On a small budget filler work costs real money, it produces files nobody needed, and it makes the iteration take longer to close than the actual work required.
+
 ### ⛩ Torii gate stages (S)
 
 A stage gate is a formal decision checkpoint. You stop, consolidate what you've learned across the preceding iterations, and decide: advance, rework, or pivot.

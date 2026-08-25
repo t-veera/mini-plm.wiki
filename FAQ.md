@@ -187,6 +187,10 @@ An iteration (💿) is where you do work: a build-test-learn cycle. A stage (⛩
 
 Yes. S1/S2/S3 is the typical IIL pattern, but create as many stages and iterations as the product needs.
 
+**Does every engineering stream need work in every iteration?**
+
+No. A mechanical stream with nothing to do in a firmware-heavy iteration is a correctly scoped iteration, not a gap. Streams will carry very different amounts of work in the same iteration. What IIL asks for is that the active streams run in parallel, not that every stream is always active — and inventing work to make a stream look busy costs you money and closing time for nothing.
+
 **An exit criterion has failed three times. Is the design broken?**
 
 Check the criterion before you assume it's the device. A test can fail because the hardware fell short, or because the number it was measured against was wrong — unsourced, unachievable, or measuring the wrong quantity. Those need opposite responses, and the second one looks exactly like the first from the outside. Every gate opened by a failure has to answer "is this criterion still valid?" and record the answer. If it wasn't valid, that's a requirement defect, not a pivot, and the iteration re-runs against the corrected number.
