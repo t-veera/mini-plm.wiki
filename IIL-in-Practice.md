@@ -193,7 +193,11 @@ A three-unit field beta reported results on 2026-04-02. Two units reached day 30
 
 Nothing was built wrong. Every bench test passed, honestly. `PRD-SYS-03` simply never had a temperature range in it, so the architecture never modeled heat, no risk was written for it, and nothing downstream had any reason to catch it.
 
-Mini-PLM's fourth linter rule, `VALIDATION_FAILURE`, fires on `VAL-SYS-03` and puts a banner up the whole chain beneath it: `VER-ELE-09` → `SRS-ELE-01` → `IFACE-ELE-02` / `BLOCK-ELE-02` → `PRD-SYS-03`. The fix isn't a firmware patch. `PRD-SYS-03` gets rewritten with an operating range, and the architecture and specs get re-derived against it in **I8**. Iteration numbering never resets, even after Pv1.
+There is no rule engine behind what happens next, and no banner. `VAL-SYS-03` is recorded FAIL, which makes it 🔴 red, and Mini-PLM recomputes status from the graph on every read: a node is red if any test reachable downstream of it has failed. `PRD-SYS-03` is the only item above `VAL-SYS-03`, so the failure taints it and the requirement turns red.
+
+What *stays* green is the point. `VER-ELE-09` → `SRS-ELE-01` → `IFACE-ELE-02` / `BLOCK-ELE-02` sit in the other branch under `PRD-SYS-03` and never reach the failing validation, so they keep passing, honestly. A red requirement sitting on top of a fully green verification chain is exactly what a correctly built wrong requirement looks like in the matrix.
+
+The fix isn't a firmware patch. `PRD-SYS-03` gets rewritten with an operating range, and the architecture and specs get re-derived against it in **I8**. Iteration numbering never resets, even after Pv1.
 
 **Exit criterion (I8):** `VER-SYS-11` — 30-day battery life re-verified at the top of the newly specified operating temperature range, not at room temperature. I8 has no section of its own above because it opened after Pv1, but it declares an exit criterion like any other iteration.
 

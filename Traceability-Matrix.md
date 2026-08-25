@@ -61,18 +61,29 @@ A bare `Requirements.md` is an SRS, not a PRD. Only an explicit `prd` or "produc
 An ID is recognised when it sits at the head of a line: after a heading marker, a bullet, a number, or bold, or in the first column of a table.
 
 ```markdown
-### T01 — Cold Boot Time                     <- declares T01
-- **SRS-101** MCU: ESP32-S3-N16R8            <- declares SRS-101
-| SRS-301 | Cold boot | ≤ 8 seconds |        <- declares SRS-301
+### VER-ELE-09 — Rail minimum under refresh   <- declares VER-ELE-09
+- **SRS-ELE-01** SDMMC remap, trace lengths   <- declares SRS-ELE-01
+| PRD-SYS-03 | 30-day battery life | Must |   <- declares PRD-SYS-03
 
-The boot path (see T01) is timed separately.  <- mentions T01, declares nothing
+The rail test (see VER-ELE-09) is run twice.  <- mentions it, declares nothing
 ```
 
-**Recognised prefixes:** `PRD` `R` `REQ`, `ARCH` `ARC`, `RISK` `RSK` `HAZ`, `SRS` `SR`, `TC` `T` `TEST` `TST`, `VER` `VERIF`, `VAL`, `G` `OQ`. Followed by 1–4 digits, optional hyphen: `R001`, `REQ-01`, `SRS-301`, `T01`, `RSK-014`. `R001`, `R-001`, and `r1` are the same item.
+**Recognised prefixes:** `PRD` `R` `REQ`, `BLOCK` `IFACE` `ARCH` `ARC`, `RISK` `RSK` `HAZ`, `SRS` `SR`, `TC` `T` `TEST` `TST`, `VER` `VERIF`, `VAL`, `G` `OQ`.
 
-A prefix that names a kind overrides the document it sits in. `RSK-014` inside `PRD.md` is indexed as a RISK, not a PRD item, so a risk register can live inside a larger doc. `R`/`REQ` have no inherent kind and take the document's type. `V` is not a valid prefix, since it's too easily confused with version markers like `V1`/`V2`. Hardware tokens like `GPIO15`, `ESP32`, `TP4056` never match, since the digits have to follow the prefix immediately.
+**Use the subsystem-scoped form for new documents:** prefix, a 2–5 letter subsystem code, then the number.
 
-Give each section its own hundred block: `SRS-1xx` hardware, `SRS-2xx` software, `SRS-3xx` performance. That way, adding a requirement later never renumbers anything downstream.
+```
+PRD-SYS-03    BLOCK-ELE-02    IFACE-ELE-02    RISK-ELE-04
+SRS-ELE-01    VER-ELE-09      VAL-SYS-03
+```
+
+It tells you what the item is and which subsystem owns it without opening anything, and it partitions the numbering by construction — `SRS-ELE-01` and `SRS-FW-01` are separate runs, so two people specifying different subsystems never collide.
+
+The subsystem segment is a naming convention, not a data field. The matrix's subsystem filter reads a *Subsystem / Module / Component / Area* column, or `Subsystem: display` on the item's line — never the letters inside the ID.
+
+**The flat form still parses.** `R001`, `REQ-01`, `SRS-301`, `T01`, `RSK-014` — prefix followed by 1–4 digits, hyphen optional — all index exactly as before, and nothing needs renumbering. It's simply no longer the form to reach for on new work. If you are staying on it, give each section its own hundred block (`SRS-1xx` hardware, `SRS-2xx` software, `SRS-3xx` performance) so that adding a requirement later never renumbers anything downstream. `R001`, `R-001`, and `r1` are the same item either way, as are `PRD-SYS-03` and `PRD-SYS-3`.
+
+A prefix that names a kind overrides the document it sits in. `RSK-014` inside `PRD.md` is indexed as a RISK, not a PRD item, so a risk register can live inside a larger doc. `R`/`REQ`, `BLOCK` and `IFACE` have no inherent kind and take the document's type — a `BLOCK-ELE-02` written in an architecture doc indexes as ARCH, which is where it belongs. `V` is not a valid prefix, since it's too easily confused with version markers like `V1`/`V2`. Hardware tokens like `GPIO15`, `ESP32`, `TP4056` never match, since the digits have to follow the prefix immediately.
 
 ### 3. Link items with words you already write
 
