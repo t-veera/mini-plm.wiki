@@ -65,6 +65,12 @@ Once the final stage gate passes, the product is approved for production. First 
 
 See [IIL in practice](IIL-in-Practice#after-pv1-what-validation-caught-that-verification-couldnt) for the consumer-product version of this story, where validation after Pv1 is exactly what should happen.
 
+### A note on notation
+
+The 💿 and ⛩ icons are presentation only — in Mini-PLM's UI they're rendered icons (a disc and a torii-gate glyph), not literal Unicode characters, and this wiki uses the emoji as a stand-in for them in running text.
+
+The canonical, ASCII-safe form is the plain label: `I1`, `S1`, `Pv1`. Use that form — not the emoji — in filenames, exported reports, a design history file, or a grant annexure, anywhere the document might be printed, emailed, or opened in a tool that doesn't render emoji cleanly. Every ID and filename convention elsewhere on this wiki (`PRD-SYS-03`, `1_PRD.md`, `s1_revision_report.pdf`) already follows this — the icons never appear inside an ID or a filename, only as heading decoration.
+
 ---
 
 ## Phases and stage gates
