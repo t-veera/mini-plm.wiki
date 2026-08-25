@@ -2,7 +2,7 @@
 
 **Self-hosted product lifecycle management for teams that build hardware.**
 
-Mini-PLM is a PLM tool built on the [Integrated Innovation Lifecycle (IIL)](#the-methodology), a methodology developed over 11 years of shipping hardware products across software, electronics, and mechanical domains. It gives small and mid-size teams a single place to organize files, track revisions, and manage costs as products move from concept to production. No SaaS subscriptions. No vendor lock-in. Your server, your data.
+Mini-PLM is a PLM tool built on the [Iterative Integration Loop (IIL)](#the-methodology), a methodology developed over 11 years of shipping hardware products across software, electronics, and mechanical domains. It gives small and mid-size teams a single place to organize files, track revisions, and manage costs as products move from concept to production. No SaaS subscriptions. No vendor lock-in. Your server, your data.
 
 > **Mini-PLM is for hardware teams who need structured product development but can't justify enterprise PLM.**
 
@@ -31,7 +31,7 @@ Mini-PLM fixes this:
 
 ## The methodology
 
-Mini-PLM isn't just a file manager with version control. It's built around the **Integrated Innovation Lifecycle (IIL)**, a hybrid methodology that pairs agile iteration speed with stage-gate discipline.
+Mini-PLM isn't just a file manager with version control. It's built around the **Iterative Integration Loop (IIL)**, a hybrid methodology that pairs agile iteration speed with stage-gate discipline.
 
 ```
 💿 I1 → 💿 I2 → 💿 I3 → ⛩ S1 → 💿 I4 → 💿 I5 → ⛩ S2 → 💿 I6 → 💿 I7 → ⛩ S3 → Pv1
@@ -78,7 +78,7 @@ The script asks for a port and your server IP, then handles the rest. Open the a
 | [Using Mini-PLM](Using-Mini-PLM) | Creating products, organizing files, working with iterations and stages |
 | [Supported file types](Supported-File-Types) | Every file format Mini-PLM can preview and how it renders |
 | [Traceability matrix](Traceability-Matrix) | How the lineage graph works, and how to write docs it can index |
-| [The IIL methodology](The-IIL-Methodology) | The Integrated Innovation Lifecycle framework |
+| [The IIL methodology](The-IIL-Methodology) | The Iterative Integration Loop framework |
 | [IIL in practice](IIL-in-Practice) | A worked example: taking a product from I1 through Pv1 |
 | [Architecture](Architecture) | Stack overview, service diagram, how the pieces fit together |
 | [API reference](API-Reference) | REST endpoints for products, files, stages, iterations |

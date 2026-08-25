@@ -1,6 +1,6 @@
 ## IIL in practice
 
-This page walks through a concrete example of the Integrated Innovation Lifecycle applied to a real product, showing what files get created, what decisions get made, and how Mini-PLM organizes it all.
+This page walks through a concrete example of the Iterative Integration Loop applied to a real product, showing what files get created, what decisions get made, and how Mini-PLM organizes it all.
 
 ---
 

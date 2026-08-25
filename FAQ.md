@@ -6,7 +6,7 @@
 
 **What is Mini-PLM?**
 
-A self-hosted PLM tool for small and mid-size hardware teams. It combines file management, revision control, and cost tracking with the Integrated Innovation Lifecycle (IIL) methodology, organizing work into rapid iterations and formal stage-gate reviews.
+A self-hosted PLM tool for small and mid-size hardware teams. It combines file management, revision control, and cost tracking with the Iterative Integration Loop (IIL) methodology, organizing work into rapid iterations and formal stage-gate reviews.
 
 **Who is it for?**
 

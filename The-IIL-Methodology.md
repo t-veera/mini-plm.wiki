@@ -1,6 +1,6 @@
 # The IIL methodology
 
-The **Integrated Innovation Lifecycle (IIL)** is a product development methodology that pairs agile iteration speed with stage-gate discipline. It came out of 11 years of shipping hardware products across embedded systems, electronics, and mechanical design.
+The **Iterative Integration Loop (IIL)** is a product development methodology that pairs agile iteration speed with stage-gate discipline. It came out of 11 years of shipping hardware products across embedded systems, electronics, and mechanical design.
 
 Mini-PLM is built around IIL. Every product you create follows this structure, whether you're building a PCB, a mechanical enclosure, a firmware system, or all three at once.
 
