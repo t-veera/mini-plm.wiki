@@ -49,7 +49,7 @@ Files uploaded to I2:
 | `2_SYS_ARCH.md` | Docs | `BLOCK-ELE-02` (power) and `IFACE-ELE-02` (battery-to-MCU rail, 3.3 V ±5%, 500 mA peak) defined |
 | `3_RISK_FMEA.md` | Docs | `RISK-ELE-04` (refresh spike brown-out, RPN 72) and `RISK-ELE-01` (SDMMC signal integrity, RPN 80) opened against the interface |
 
-Outcome: The interface and its risks are named before a single production board is ordered. From I2 onward, there's something for the linter's `UNANALYZED_INTERFACE` check to verify against.
+Outcome: The interface and its risks are named before a single production board is ordered. That's also what makes the interface legible to the matrix: an architecture item with nothing below it — no risk, no spec — is an orphan, and shows 🔴 red until something downstream claims it. From I2 onward, `IFACE-ELE-02` has risks underneath it and stops reading as a dangling declaration.
 
 ---
 
