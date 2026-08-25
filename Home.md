@@ -79,6 +79,7 @@ The script asks for a port and your server IP, then handles the rest. Open the a
 | [Supported file types](Supported-File-Types) | Every file format Mini-PLM can preview and how it renders |
 | [Traceability matrix](Traceability-Matrix) | How the lineage graph works, and how to write docs it can index |
 | [The IIL methodology](The-IIL-Methodology) | The Iterative Integration Loop framework |
+| [Who IIL is for](The-IIL-Methodology#who-iil-is-for) | Team size and stage it fits, who should skip it, and when to graduate out |
 | [IIL in practice](IIL-in-Practice) | A worked example: taking a product from I1 through Pv1 |
 | [Architecture](Architecture) | Stack overview, service diagram, how the pieces fit together |
 | [API reference](API-Reference) | REST endpoints for products, files, stages, iterations |

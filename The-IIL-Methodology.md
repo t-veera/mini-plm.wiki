@@ -18,6 +18,25 @@ IIL bridges this. Fast iterations for the work. Formal gates for the decisions.
 
 ---
 
+## Who IIL is for
+
+**For:** hardware NPD teams of 3 to 10 people, working cross-domain (firmware, electronics, mechanical, or some mix), past a working breadboard prototype, without a PMO or an enterprise PLM system, and light on budget.
+
+**Not for:**
+
+- **Solo builders and two-person hobby projects.** Use the tool — file management, versioning, the BOM — and skip the gates. A gate needs someone other than you to say no, and a team of one or two doesn't have that person to spare.
+- **Enterprise teams with existing process staff.** If you already have a PMO, a Stage-Gate practice, and dedicated reviewers, you don't need IIL's discipline bolted onto a lighter process — you need the enterprise Agile-Stage-Gate hybrids this methodology sits below (see [Position against prior art](#position-against-prior-art)).
+
+### When to graduate out of IIL
+
+IIL is deliberately the first methodology a team uses, not the last. Two things typically trigger the move: the team grows past ten people, or it takes on institutional investment with its own process requirements.
+
+At that point, move toward **Agile-Stage-Gate hybrids** (Cooper & Sommer) for the general product line, or the **V-Model** if you're now formally regulated and need a documented verification-and-validation structure an auditor or notified body will recognize by name.
+
+What transfers: the six-document traceability habit, the gate-record discipline, and — for regulated products — a validation-before-release habit most teams don't build until an audit forces them to. None of it gets thrown away; it's the same discipline wearing a heavier process once you can afford to run one.
+
+---
+
 ## Structure
 
 ```
