@@ -18,6 +18,8 @@ In build order. Each one is finished before the next starts.
 
 **KPI view.** Iteration-level metrics tracked across the lifecycle. Time per iteration, cost delta, defects per stage, readiness scores at gate reviews.
 
+**Requirement-defect signal.** Count invalid exit criteria across gates, so a team writing unsourced criteria sees a requirements problem instead of diagnosing it as an engineering one. Implemented as a `REQDEF` trace-node prefix in the existing parser rather than a new model or a gate form — the count is then a query over the same graph everything else already uses.
+
 ### 3. Update Dashboard 2 — BOM
 
 **Editable BOM columns.** Edit quantity and price inline in the BOM table, and show or hide columns. Quantity and price are currently set from the file list's right-click menu.

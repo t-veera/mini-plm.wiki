@@ -186,3 +186,7 @@ An iteration (💿) is where you do work: a build-test-learn cycle. A stage (⛩
 **Can I have more than 3 stages?**
 
 Yes. S1/S2/S3 is the typical IIL pattern, but create as many stages and iterations as the product needs.
+
+**An exit criterion has failed three times. Is the design broken?**
+
+Check the criterion before you assume it's the device. A test can fail because the hardware fell short, or because the number it was measured against was wrong — unsourced, unachievable, or measuring the wrong quantity. Those need opposite responses, and the second one looks exactly like the first from the outside. Every gate opened by a failure has to answer "is this criterion still valid?" and record the answer. If it wasn't valid, that's a requirement defect, not a pivot, and the iteration re-runs against the corrected number.

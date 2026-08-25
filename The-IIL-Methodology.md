@@ -55,7 +55,7 @@ Iterations are numbered continuously across the entire product lifecycle — I1,
 
 **Exit criterion.** Before an iteration opens, it declares what has to be true for it to close: a specific verification test ID — reusing the existing traceability machinery, not a new document type and not a free-text field. When that test passes, the iteration closes.
 
-**A failed exit criterion escalates, it doesn't repeat.** If the exit-criterion test fails, the iteration does not silently continue and does not quietly repeat itself. It escalates straight to a stage gate, where the decision is the normal one: advance, rework, or pivot.
+**A failed exit criterion escalates, it doesn't repeat.** If the exit-criterion test fails, the iteration does not silently continue and does not repeat itself by default. It escalates straight to a stage gate, where the decision is the normal one: advance, rework, or pivot.
 
 This is what stops an iteration running forever. IIL deliberately doesn't fix iteration length, so it needs something other than a clock to catch open-ended drift. A named exit criterion, and an automatic escalation the moment it fails, is that mechanism.
 
@@ -72,9 +72,27 @@ What typically goes into a stage: revision reports, aggregated test data, risk a
 - **Named participants**, including at least one person independent of the work being reviewed. On a team this size, that person is normally external: an academic advisor, a clinical collaborator, a supplier, a mentor. Naming this role explicitly is deliberate, not accidental — a team this small has no internal candidate.
 - **A written record** of what was reviewed, who attended, the decision, and any actions raised. One document, not a process.
 - **An explicit decision** — advance, rework, or pivot — recorded in that document, not implied by whatever happens next.
+- **The exit-criterion validity answer**, when a failure is what opened the gate — and the requirement defect it raised, if the criterion turned out to be wrong.
 - For regulated products, this record **is** the design review record (ISO 13485 §7.3.5). It doesn't need a second, separate artifact.
 
 This stays one artifact per gate. IIL is for teams with no process staff.
+
+**Was the exit criterion valid?** When a gate opens because an exit criterion failed, it answers one question before it decides anything else, and writes the answer down:
+
+> *Is the exit criterion still valid?*
+
+A FAIL has two causes that look identical from outside:
+
+- **The device didn't meet the criterion.** An engineering problem. Rework, or pivot.
+- **The criterion was wrong** — unsourced, physically unachievable, or measuring the wrong quantity. Nothing is wrong with the device.
+
+The second masquerades as the first, and it is expensive. A team can fail three times against an impossible number and conclude the design is broken, when the number was never reachable and no amount of rework would have got there. Asking the question out loud is what separates the two.
+
+If the criterion was wrong, correcting it is a **requirement defect**. Log it as one. It is not a pivot — calling it a pivot buries a documentation problem inside a product decision, and the next person reading the gate record will think the product changed direction when all that happened was a bad number got fixed. The iteration then re-runs against the corrected criterion. This is the one case where an iteration repeats, and it repeats by recorded decision rather than by drift.
+
+The test outcome stays binary: `PASS` / `FAIL` / `NOT RUN`. There is no fourth value. "The criterion was wrong" is an answer to a gate question, not a test result — the test really did fail, against a number that shouldn't have been there.
+
+**Worth watching:** a team that keeps finding invalid criteria doesn't have an engineering problem, it has a requirements problem. Two or three requirement defects across consecutive gates means criteria are being written without a source — guesses with decimal points on them. That's fixable, but not by building anything.
 
 ### Pv (production version)
 
