@@ -48,6 +48,15 @@ A stage gate is a formal decision checkpoint. You stop, consolidate what you've 
 
 What typically goes into a stage: revision reports, aggregated test data, risk assessments, updated cost analyses, go/no-go decision documentation.
 
+**What a gate produces.** A gate is not just the point where a decision happens to become visible — it produces its own record, kept as light as everything else in IIL:
+
+- **Named participants**, including at least one person independent of the work being reviewed. On a team this size, that person is normally external: an academic advisor, a clinical collaborator, a supplier, a mentor. Naming this role explicitly is deliberate, not accidental — a team this small has no internal candidate.
+- **A written record** of what was reviewed, who attended, the decision, and any actions raised. One document, not a process.
+- **An explicit decision** — advance, rework, or pivot — recorded in that document, not implied by whatever happens next.
+- For regulated products, this record **is** the design review record (ISO 13485 §7.3.5). It doesn't need a second, separate artifact.
+
+This stays one artifact per gate. IIL is for teams with no process staff.
+
 ### Pv (production version)
 
 Once the final stage gate passes, the product is approved for production. First production release is Pv1. Later production revisions are Pv2, Pv3, etc.

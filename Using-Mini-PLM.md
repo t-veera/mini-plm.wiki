@@ -213,6 +213,8 @@ Add ⛩ S1. Upload your consolidated review docs: a revision report, aggregated 
 **5. Repeat through S2, S3.**
 Each stage gate is a decision point: advance, rework, or pivot.
 
+What that review document should actually contain — participants including an independent reviewer, the decision itself, actions raised — is set out in → [The IIL methodology → What a gate produces](The-IIL-Methodology#-torii-gate-stages-s).
+
 **6. Production release.**
 Your final stage gate (⛩ S3) holds the approved production files. Ready for manufacturing.
 
