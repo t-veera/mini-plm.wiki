@@ -68,7 +68,7 @@ An ID is recognised when it sits at the head of a line: after a heading marker, 
 The rail test (see VER-ELE-09) is run twice.  <- mentions it, declares nothing
 ```
 
-**Recognised prefixes:** `PRD` `R` `REQ` `REQDEF`, `BLOCK` `IFACE` `ARCH` `ARC`, `RISK` `RSK` `HAZ`, `SRS` `SR`, `TC` `T` `TEST` `TST`, `VER` `VERIF`, `VAL`, `G` `OQ`.
+**Recognised prefixes:** `PRD` `R` `REQ` `FR` `NFR` `AC` `REQDEF`, `BLOCK` `IFACE` `ARCH` `ARC`, `RISK` `RSK` `HAZ`, `SRS` `SR`, `TC` `T` `TEST` `TST`, `VER` `VERIF`, `VAL`, `G` `OQ`.
 
 `REQDEF` marks a **requirement defect** — a requirement or exit criterion that turned out to be wrong rather than unmet. Write it in the document that carries the defective item, which is usually the PRD or the SRS; it indexes as a requirements-level item wherever it sits. An open defect has nothing below it, so the matrix shows it 🔴 red until you link it to the corrected test, at which point it follows that test like anything else.
 
@@ -85,7 +85,15 @@ The subsystem segment is a naming convention, not a data field. The matrix's sub
 
 **The flat form still parses.** `R001`, `REQ-01`, `SRS-301`, `T01`, `RSK-014` — prefix followed by 1–4 digits, hyphen optional — all index exactly as before, and nothing needs renumbering. It's simply no longer the form to reach for on new work. If you are staying on it, give each section its own hundred block (`SRS-1xx` hardware, `SRS-2xx` software, `SRS-3xx` performance) so that adding a requirement later never renumbers anything downstream. `R001`, `R-001`, and `r1` are the same item either way, as are `PRD-SYS-03` and `PRD-SYS-3`.
 
-A prefix that names a kind overrides the document it sits in. `RSK-014` inside `PRD.md` is indexed as a RISK, not a PRD item, so a risk register can live inside a larger doc. `R`/`REQ`, `BLOCK` and `IFACE` have no inherent kind and take the document's type — a `BLOCK-ELE-02` written in an architecture doc indexes as ARCH, which is where it belongs. `V` is not a valid prefix, since it's too easily confused with version markers like `V1`/`V2`. Hardware tokens like `GPIO15`, `ESP32`, `TP4056` never match, since the digits have to follow the prefix immediately.
+A prefix that names a kind overrides the document it sits in. `RSK-014` inside `PRD.md` is indexed as a RISK, not a PRD item, so a risk register can live inside a larger doc. The kind-naming prefixes are `ARCH`/`ARC`, `RISK`/`RSK`/`HAZ`, `SRS`/`SR`, `TC`/`T`/`TEST`/`TST`/`VER`/`VERIF`, `VAL`, and `REQDEF`.
+
+**Prefixes with no inherent kind:** `PRD` `R` `REQ` `FR` `NFR` `AC` `BLOCK` `IFACE` `G` `OQ` take the type of the document they're written in. A `BLOCK-ELE-02` in an architecture doc indexes as ARCH, which is where it belongs. The same rule cuts the other way and is worth knowing: **`PRD-SYS-03` written inside an SRS indexes as SRS**, not as a requirement — put your PRD items in the PRD.
+
+`FR` and `NFR` are the same thing to the parser. There's no non-functional handling behind the name, so pick whichever your team already writes and stay consistent rather than treating the choice as meaningful. `AC` behaves identically.
+
+Those three need a stricter number form than the rest, because `FR4` is PCB laminate and `AC` is a supply rail, and neither should quietly become a requirement. Write `FR-014`, `FR-SYS-01` or `FR-I2-014`. Bare `FR4`, single-digit `FR-4`, and the glued `FR-SYS01` are all ignored on purpose.
+
+`V` is not a valid prefix, since it's too easily confused with version markers like `V1`/`V2`. Hardware tokens like `GPIO15`, `ESP32`, `TP4056` never match, since the digits have to follow the prefix immediately.
 
 ### 3. Link items with words you already write
 
