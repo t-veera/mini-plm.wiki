@@ -131,7 +131,9 @@ At ⛩ S2 the gate asked its required question before deciding anything: **is th
 
 It wasn't. Nobody could say where 72 hours had come from. It had been written during I4 planning, and it measured *continuous* operation — but InkFrame is a wall-mounted reader that sleeps between page refreshes and never runs continuously for three days in any real use. The criterion was measuring a quantity the product doesn't have. The resets were real, and they were happening in a mode the device would never be in.
 
-Not a pivot. A **requirement defect**, recorded in the S2 gate record: `VER-SYS-05` measured the wrong quantity and was never traced to a user need.
+Not a pivot. A **requirement defect**: `REQDEF-SYS-01` — `VER-SYS-05` measured the wrong quantity and was never traced to a user need.
+
+It gets logged against the requirement, in the document that carries it, not in the gate record. The gate record notes that the decision was made and points at the defect. That's the same principle as the gate record being one document rather than a form: minutes record that something happened and name the artifact; the artifact lives where the work lives. A defect belongs with the thing it's a defect in.
 
 The corrected criterion measures the duty cycle the product actually has — 200 refresh cycles across 14 days at the real sleep-to-wake ratio, battery unaided. I5 re-ran against it and passed. The two earlier FAILs stay in the record against the old criterion: re-running a test appends a result column rather than overwriting one, so the history is visible and the rightmost column is the current verdict.
 
@@ -145,7 +147,7 @@ Outcome: Stable multi-day bench operation. UI usable without instructions.
 
 Ready for final production work?
 
-**Exit-criterion validity:** `VER-SYS-05` invalid — measured continuous operation, a mode the product never enters. Requirement defect recorded; criterion corrected and re-run before this gate decided anything.
+**Exit-criterion validity:** `VER-SYS-05` invalid — measured continuous operation, a mode the product never enters. Requirement defect `REQDEF-SYS-01` raised against the criterion; corrected and re-run before this gate decided anything.
 
 Decision: **Go.** Design meets performance and cost targets.
 

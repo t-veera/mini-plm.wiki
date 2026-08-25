@@ -68,7 +68,9 @@ An ID is recognised when it sits at the head of a line: after a heading marker, 
 The rail test (see VER-ELE-09) is run twice.  <- mentions it, declares nothing
 ```
 
-**Recognised prefixes:** `PRD` `R` `REQ`, `BLOCK` `IFACE` `ARCH` `ARC`, `RISK` `RSK` `HAZ`, `SRS` `SR`, `TC` `T` `TEST` `TST`, `VER` `VERIF`, `VAL`, `G` `OQ`.
+**Recognised prefixes:** `PRD` `R` `REQ` `REQDEF`, `BLOCK` `IFACE` `ARCH` `ARC`, `RISK` `RSK` `HAZ`, `SRS` `SR`, `TC` `T` `TEST` `TST`, `VER` `VERIF`, `VAL`, `G` `OQ`.
+
+`REQDEF` marks a **requirement defect** — a requirement or exit criterion that turned out to be wrong rather than unmet. Write it in the document that carries the defective item, which is usually the PRD or the SRS; it indexes as a requirements-level item wherever it sits. An open defect has nothing below it, so the matrix shows it 🔴 red until you link it to the corrected test, at which point it follows that test like anything else.
 
 **Use the subsystem-scoped form for new documents:** prefix, a 2–5 letter subsystem code, then the number.
 
