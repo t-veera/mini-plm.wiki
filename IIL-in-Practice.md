@@ -20,6 +20,8 @@ Repo: [github.com/t-veera/inkframe-reader](https://github.com/t-veera/inkframe-r
 
 Can a fork of CrossPoint run on the ESP32-S3 and drive the panel from battery power at all?
 
+**Exit criterion:** none — I1 is the stated exception. Nothing has been built, so there is no prior verification test to declare against. I1 closes on its proof-of-concept outcome: the panel refreshes from battery, or it doesn't.
+
 Files uploaded to I1:
 
 | File | Type | Purpose |
@@ -35,6 +37,8 @@ Outcome: Direct battery operation works, but the refresh current spike is the do
 ### 💿 I2: Initial prototype
 
 Move off the breadboard, add charging, name the power boundary as its own thing.
+
+**Exit criterion:** `VER-ELE-03` — the carrier board charges from empty and boots the MCU off the boost stage, unassisted.
 
 Files uploaded to I2:
 
@@ -52,6 +56,8 @@ Outcome: The interface and its risks are named before a single production board 
 ### 💿 I3: Prototype refinement
 
 Close the power chain on the bench.
+
+**Exit criterion:** `VER-ELE-09` — rail minimum holds above 3.1 V through a refresh spike.
 
 Files uploaded to I3:
 
@@ -90,6 +96,8 @@ One thing this gate could not catch: `PRD-SYS-03` still carried no operating tem
 
 Consolidate onto a production-intent board, bring cost down.
 
+**Exit criterion:** `VER-ELE-12` — the consolidated board reproduces `VER-ELE-09`'s rail behaviour, with no dev boards in the loop.
+
 Files uploaded to I4:
 
 | File | Type | Purpose |
@@ -104,6 +112,8 @@ Outcome: Unit cost down from consolidating the breadboard plus breakout approach
 ---
 
 ### 💿 I5: Feature optimization
+
+**Exit criterion:** `VER-SYS-05` — 72 hours of continuous bench operation with no reset and no manual intervention.
 
 Files uploaded to I5:
 
@@ -131,6 +141,8 @@ Decision: **Go.** Design meets performance and cost targets.
 
 The S3 hardware revision puts the display and SD card on one shared SPI bus, and the schematic moves the shared MOSI/DIN line from GPIO14 (proven on the breadboard build) to GPIO13, which sits next to the octal PSRAM pin range.
 
+**Exit criterion:** `VER-ELE-14` — display and SD card both enumerate on the shared SPI bus with DIN on GPIO13.
+
 Files uploaded to I6:
 
 | File | Type | Purpose |
@@ -144,6 +156,8 @@ Outcome: A named risk against the interface is what made this the first thing an
 ---
 
 ### 💿 I7: Release candidate
+
+**Exit criterion:** `VER-SYS-07` — the version-locked build passes the full regression on the production layout, with nothing carried over from a dev board.
 
 Files uploaded to I7:
 
@@ -180,6 +194,8 @@ A three-unit field beta reported results on 2026-04-02. Two units reached day 30
 Nothing was built wrong. Every bench test passed, honestly. `PRD-SYS-03` simply never had a temperature range in it, so the architecture never modeled heat, no risk was written for it, and nothing downstream had any reason to catch it.
 
 Mini-PLM's fourth linter rule, `VALIDATION_FAILURE`, fires on `VAL-SYS-03` and puts a banner up the whole chain beneath it: `VER-ELE-09` → `SRS-ELE-01` → `IFACE-ELE-02` / `BLOCK-ELE-02` → `PRD-SYS-03`. The fix isn't a firmware patch. `PRD-SYS-03` gets rewritten with an operating range, and the architecture and specs get re-derived against it in **I8**. Iteration numbering never resets, even after Pv1.
+
+**Exit criterion (I8):** `VER-SYS-11` — 30-day battery life re-verified at the top of the newly specified operating temperature range, not at room temperature. I8 has no section of its own above because it opened after Pv1, but it declares an exit criterion like any other iteration.
 
 This is the case worth keeping in mind: a correctly built wrong requirement is invisible to any process that only verifies. Verification never questions the requirement it's checking against. Validation is what closes that loop.
 

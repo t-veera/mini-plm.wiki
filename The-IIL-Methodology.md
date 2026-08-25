@@ -34,6 +34,14 @@ What typically goes into an iteration: CAD files (STEP, STL, DXF), PCB designs (
 
 Iterations are numbered continuously across the entire product lifecycle — I1, I2, I3 and onward — not reset within each stage or phase. The numbering says nothing about which phase an iteration belongs to; the stage gate between them does.
 
+**Exit criterion.** Before an iteration opens, it declares what has to be true for it to close: a specific verification test ID — reusing the existing traceability machinery, not a new document type and not a free-text field. When that test passes, the iteration closes.
+
+**A failed exit criterion escalates, it doesn't repeat.** If the exit-criterion test fails, the iteration does not silently continue and does not quietly repeat itself. It escalates straight to a stage gate, where the decision is the normal one: advance, rework, or pivot.
+
+This is what stops an iteration running forever. IIL deliberately doesn't fix iteration length, so it needs something other than a clock to catch open-ended drift. A named exit criterion, and an automatic escalation the moment it fails, is that mechanism.
+
+One stated exception: I1 has no prior verification test to declare against, since nothing has been built yet. I1 closes on its proof-of-concept outcome; the exit-criterion discipline starts at I2.
+
 ### ⛩ Torii gate stages (S)
 
 A stage gate is a formal decision checkpoint. You stop, consolidate what you've learned across the preceding iterations, and decide: advance, rework, or pivot.
