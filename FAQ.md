@@ -187,6 +187,10 @@ An iteration (💿) is where you do work: a build-test-learn cycle. A stage (⛩
 
 Yes. S1/S2/S3 is the typical IIL pattern, but create as many stages and iterations as the product needs.
 
+**Who should approve a stage gate?**
+
+Someone independent of the work, and familiar enough with it to have an opinion worth hearing. On a team of three to ten, that's almost always external — an advisor, a clinical collaborator, a mentor, a supplier you work with regularly. Independence on its own isn't enough: an approver seeing the project for the first time at the gate will either sign anything or block on a misunderstanding, and neither is a review. Pick someone with periodic exposure to the project, and if you can't, brief them before the meeting rather than during it.
+
 **Does every engineering stream need work in every iteration?**
 
 No. A mechanical stream with nothing to do in a firmware-heavy iteration is a correctly scoped iteration, not a gap. Streams will carry very different amounts of work in the same iteration. What IIL asks for is that the active streams run in parallel, not that every stream is always active — and inventing work to make a stream look busy costs you money and closing time for nothing.

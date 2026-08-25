@@ -77,13 +77,19 @@ What typically goes into a stage: revision reports, aggregated test data, risk a
 
 **What a gate produces.** A gate is not just the point where a decision happens to become visible — it produces its own record, kept as light as everything else in IIL:
 
-- **Named participants**, including at least one person independent of the work being reviewed. On a team this size, that person is normally external: an academic advisor, a clinical collaborator, a supplier, a mentor. Naming this role explicitly is deliberate, not accidental — a team this small has no internal candidate.
+- **Named participants**, including at least one person independent of the work being reviewed and familiar enough with it to hold an informed opinion. On a team this size, that person is normally external: an academic advisor, a clinical collaborator, a supplier you work with regularly, a mentor. Naming this role explicitly is deliberate, not accidental — a team this small has no internal candidate.
 - **A written record** of what was reviewed, who attended, the decision, and any actions raised. One document, not a process.
 - **An explicit decision** — advance, rework, or pivot — recorded in that document, not implied by whatever happens next.
 - **The exit-criterion validity answer**, when a failure is what opened the gate — and the requirement defect it raised, if the criterion turned out to be wrong.
 - For regulated products, this record **is** the design review record (ISO 13485 §7.3.5). It doesn't need a second, separate artifact.
 
 This stays one artifact per gate. IIL is for teams with no process staff.
+
+**Choosing that person.** Independence is necessary and not sufficient. Someone who follows the project monthly and someone who meets it for the first time at the gate are not the same reviewer, even if both are equally independent.
+
+An approver with no standing context does one of two things: signs whatever is put in front of them, or blocks on something they've misunderstood. Both produce a document with a signature and no judgment behind it — the letter of a design review and none of its purpose. The second is worse than the first, because it also costs you a month.
+
+So treat continuity as a selection criterion alongside independence. You want someone with periodic exposure to the work: a standing monthly call, an advisor who reads the updates, a supplier you've been talking to through the build. Not a name brought in cold on the day because they had the right title. If the only available reviewer is cold, brief them *before* the gate rather than at it — an hour beforehand buys more than the meeting itself.
 
 **Was the exit criterion valid?** When a gate opens because an exit criterion failed, it answers one question before it decides anything else, and writes the answer down:
 
