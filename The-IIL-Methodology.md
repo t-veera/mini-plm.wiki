@@ -167,4 +167,14 @@ You don't have to follow the exact I1–I9, S1–S3 pattern above. A simple proj
 | Cross-domain | Software + electronics + mechanical | Primarily software | Domain-agnostic but rigid |
 | File/artifact management | Part of the methodology | Not addressed | Usually a separate system |
 
+---
+
+## Position against prior art
+
+Fast iterations paired with formal gates is not a new idea. Cooper and Sommer's Agile-Stage-Gate hybrid work (*Journal of Product Innovation Management*, 2016; *Research-Technology Management*, 2016) describes exactly this pattern, and it's the dominant published model for combining agile execution with stage-gate governance. AAMI TIR45 documents the same pairing specifically for agile in medical device software. Boehm's Spiral model made the case for risk-driven iterative cycles decades before either.
+
+IIL doesn't claim the fast-iterations-plus-formal-gates idea. What it claims is narrower: Cooper and Sommer's hybrids describe what large manufacturers do, and that description assumes a PMO to run the gates and a PLM system to hold the record. IIL is an executable implementation of the same principle for teams that have neither — three to ten people, no process staff, no enterprise PLM budget — with artifact traceability built into the method itself rather than bolted on as a separate compliance exercise afterward.
+
+---
+
 → [See IIL in practice with a worked example](IIL-in-Practice)
