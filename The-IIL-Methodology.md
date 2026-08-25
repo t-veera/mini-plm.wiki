@@ -61,6 +61,10 @@ This stays one artifact per gate. IIL is for teams with no process staff.
 
 Once the final stage gate passes, the product is approved for production. First production release is Pv1. Later production revisions are Pv2, Pv3, etc.
 
+**Regulated and safety-critical products.** The sequence above assumes validation can safely happen after Pv1 — true for a consumer product where a field failure costs a support ticket. For a medical device, or anything else where a field failure is a recall, it doesn't hold. Validation activities move before the final stage gate, and that gate cannot approve Pv1 until validation evidence exists against every must-have requirement. What doesn't change is the underlying lesson: a correctly built wrong requirement is invisible to verification alone, and only validation catches it. What changes is where in the sequence you find out — before the gate that would have shipped it, instead of after.
+
+See [IIL in practice](IIL-in-Practice#after-pv1-what-validation-caught-that-verification-couldnt) for the consumer-product version of this story, where validation after Pv1 is exactly what should happen.
+
 ---
 
 ## Phases and stage gates

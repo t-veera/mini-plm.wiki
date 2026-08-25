@@ -199,6 +199,8 @@ Mini-PLM's fourth linter rule, `VALIDATION_FAILURE`, fires on `VAL-SYS-03` and p
 
 This is the case worth keeping in mind: a correctly built wrong requirement is invisible to any process that only verifies. Verification never questions the requirement it's checking against. Validation is what closes that loop.
 
+> **This is the consumer-product version.** InkFrame is a non-regulated e-reader — validation surfacing a gap after Pv1 costs a field fix, not a recall. For a medical device or another safety-critical product, this same validation work has to happen *before* S3 approves Pv1, not after. The lesson about a correctly built wrong requirement still holds; only the point in the sequence where you're allowed to find out about it moves. See [The IIL methodology](The-IIL-Methodology#pv-production-version) for the general rule.
+
 ---
 
 ## What this looks like in Mini-PLM
